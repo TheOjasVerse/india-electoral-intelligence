@@ -46,6 +46,13 @@ This repo holds a standalone, dependency-free static version of the dashboard (p
 | `docs/app.js` | Client-side logic: renders the totals, state summaries, the searchable constituency table (paginated, 10 per page), the constituency detail panel, the Polling booths section (Telangana booth table paginated 10 per page, with search and part-number sort) and the state-aware SIR panel from `data.js` and `booths.js` |
 | `docs/data.js` | The dataset (`ELECTION_DATA`): all-India index for 31 states/UTs, constituency detail for all 4,122 constituencies, per-state SIR 2025–26 records for all 36 states/UTs with the falls ranking, and the Telangana SIR 2026 detail data |
 | `docs/booths.js` | The Telangana booth dataset (`BOOTH_DATA`): named polling-booth (part) lists for all 119 Telangana constituencies — 36,353 booths from the SIR 2026 final roll (22 Dec 2026), part number = array index + 1 per constituency |
+| `docs/manifest.webmanifest`, `docs/sw.js`, `docs/pwa.js` and `docs/icon-*.png` | Progressive Web App support: install metadata, app icons, offline caching and automatic update checks |
+
+### Install it as an app (PWA)
+- **Android (Chrome):** open the live site, then use the **Install app** button or Chrome's “Install app / Add to Home screen” option.
+- **iPhone (Safari):** open the live site, tap **Share**, then **Add to Home Screen**.
+- The installed app opens full-screen and keeps the last successfully loaded data available offline.
+- **Refresh:** the app checks for a new service-worker version when it opens, when it returns to the foreground and every hour while open. Its page and data requests are network-first, so after a new dataset is deployed to GitHub Pages, the next online launch fetches the fresh copy; the cached copy is only the offline fallback. No app-store update is needed.
 
 ### Run it
 - The website lives in the `docs/` folder (GitHub Pages serves it from there).
