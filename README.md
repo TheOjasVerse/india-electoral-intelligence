@@ -48,3 +48,7 @@ This repo holds a standalone, dependency-free static version of the dashboard (p
 - **SIR 2025–26, all states/UTs (retrieved 28 December 2026):** a per-state record for all 36 states/UTs — 28 with a final roll published, 3 at draft stage only (Jharkhand, Maharashtra, NCT of Delhi), Assam under a separate Special Revision, and 4 with no SIR roll published yet (Himachal Pradesh, Jammu & Kashmir, Tripura, Ladakh). Each record carries its own sources. Caveats carried from the source data: 7 states/UTs rest on rounded compiled totals and are marked ≈; West Bengal's final total includes 60,06,675 electors marked 'under adjudication' (excluding them: 6,44,52,609, a fall of 15.9%); Dadra & Nagar Haveli and Daman & Diu carries the dataset's lowest-confidence flag, so its −29.6% is indicative only. The falls ranking covers published final rolls only — highest percentage fall Dadra & Nagar Haveli and Daman & Diu (−29.6%, ≈), largest absolute fall Uttar Pradesh (−2,04,45,300, −13.24%).
 - **Aggregate data only** — no individual voter records (names, EPIC numbers, addresses) are included or searchable, by design.
 - Snapshot retrieved 26 December 2026 (SIR records: 28 December 2026).
+
+---
+
+© 2026 Rakesh. All rights reserved. This repository is public for viewing and evaluation; please contact the author before reusing, redistributing or building on the code or the compiled dataset. Electoral figures remain the property of their official sources (ECI / CEO publications), cited in the app.
