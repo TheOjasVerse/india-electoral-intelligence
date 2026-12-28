@@ -21,15 +21,20 @@
     statCard(fmt(t.pollingStations), "Polling stations") +
     statCard(crore(t.votesPolled), "Votes polled");
 
-  /* State selector */
+  /* State selector — starts on a "Select a state" placeholder; nothing is
+     pre-selected, so a new visitor chooses their own state first. */
   var select = document.getElementById("stateSelect");
+  var statePlaceholder = document.createElement("option");
+  statePlaceholder.value = "";
+  statePlaceholder.textContent = "Select a state";
+  select.appendChild(statePlaceholder);
   D.states.forEach(function (s) {
     var opt = document.createElement("option");
     opt.value = s.code;
     opt.textContent = s.name + " (" + s.year + ")";
     select.appendChild(opt);
   });
-  select.value = "S29"; /* Telangana default — full-depth state */
+  select.value = "";
 
   var summaryEl = document.getElementById("stateSummary");
   var acPanel = document.getElementById("acPanel");
@@ -53,8 +58,21 @@
   var acPage = 1;
   var acFiltered = [];
 
+  var acDetailPrompt = document.getElementById("acDetailPrompt");
+  var acDetailContent = document.getElementById("acDetailContent");
+  var boothPanelEl = document.getElementById("boothPanel");
+
+  function clearState() {
+    current = null;
+    selectedAcNo = null;
+    summaryEl.innerHTML = '<p class="panel-sub">Please select a state above to see its election summary and constituencies.</p>';
+    acPanel.hidden = true;
+    if (boothPanelEl) boothPanelEl.hidden = true;
+  }
+
   function renderState() {
     var s = D.states.find(function (x) { return x.code === select.value; });
+    if (!s) { clearState(); return; }
     current = s;
     var detail = "Constituency-level detail for all " + s.acCount + " constituencies is included below — click a constituency row for its detail and polling-booth information.";
     summaryEl.innerHTML =
@@ -78,14 +96,18 @@
     acPanel.hidden = false;
     searchEl.value = "";
     acPage = 1; /* New state starts on page 1. */
-    /* Populate the constituency selector with the full state list. */
-    acSelect.innerHTML = s.constituencies.map(function (ac) {
+    /* Populate the constituency selector, starting from a "Select a
+       constituency" placeholder — no constituency is pre-selected. */
+    acSelect.innerHTML = '<option value="">Select a constituency</option>' + s.constituencies.map(function (ac) {
       return '<option value="' + ac.acNo + '">' + ac.acNo + ". " + ac.name + " (" + ac.district + ")</option>";
     }).join("");
-    selectedAcNo = s.constituencies[0].acNo;
-    acSelect.value = String(selectedAcNo);
+    selectedAcNo = null;
+    acSelect.value = "";
+    acDetailHeading.textContent = "Constituency detail";
+    acDetailPrompt.hidden = false;
+    acDetailContent.hidden = true;
+    if (boothPanelEl) boothPanelEl.hidden = true;
     renderAcs("");
-    renderAcDetail(s.constituencies[0]);
     track("state_selected", { state_code: s.code, state_name: s.name, election_year: s.year });
   }
 
@@ -128,6 +150,8 @@
   function renderAcDetail(ac) {
     var s = current;
     selectedAcNo = ac.acNo;
+    acDetailPrompt.hidden = true;
+    acDetailContent.hidden = false;
     track("constituency_selected", {
       state_code: s.code, state_name: s.name, election_year: s.year,
       constituency_name: ac.name, ac_no: ac.acNo, district: ac.district
@@ -306,6 +330,15 @@
   });
   acSelect.addEventListener("change", function () {
     if (!current) return;
+    if (!acSelect.value) {
+      selectedAcNo = null;
+      acDetailHeading.textContent = "Constituency detail";
+      acDetailPrompt.hidden = false;
+      acDetailContent.hidden = true;
+      if (boothPanelEl) boothPanelEl.hidden = true;
+      renderAcs(searchEl.value);
+      return;
+    }
     var ac = current.constituencies.find(function (x) { return x.acNo === Number(acSelect.value); });
     if (ac) renderAcDetail(ac);
   });
@@ -336,6 +369,10 @@
 
   /* State-aware SIR 2025-26 panel (data: getsirdata records, retrieved 28 December 2026) */
   var sirSelect = document.getElementById("sirSelect");
+  var sirPlaceholder = document.createElement("option");
+  sirPlaceholder.value = "";
+  sirPlaceholder.textContent = "Select a state / UT";
+  sirSelect.appendChild(sirPlaceholder);
   Object.keys(D.sirByState).forEach(function (code) {
     var r = D.sirByState[code];
     var opt = document.createElement("option");
@@ -358,6 +395,27 @@
 
   function renderSir() {
     var r = D.sirByState[sirSelect.value];
+    if (!r) {
+      /* Placeholder state: no state chosen yet — prompt, no pre-selection. */
+      document.getElementById("sirHeading").textContent = "What changed in SIR 2026";
+      document.getElementById("sirStatus").textContent = "";
+      document.getElementById("sirPhase").textContent = "";
+      document.getElementById("sirGrid").innerHTML =
+        '<p class="panel-sub">Select a state / UT above to see what changed in its SIR 2026 revision. The all-states falls ranking is shown below.</p>';
+      document.getElementById("sirNote").textContent = "";
+      document.getElementById("tgSirDetail").hidden = true;
+      document.getElementById("rankBody").innerHTML = D.sirRanking.map(function (x, i) {
+        return "<tr><td>" + (i + 1) + "</td><td>" + x.name +
+          (x.approximate ? " ≈" : "") + '</td><td class="num">' + fmt(x.fall) + '</td><td class="num">−' + x.fallPercent + "%</td></tr>";
+      }).join("");
+      var la0 = D.sirLargestAbsoluteFall;
+      document.getElementById("rankMeta").textContent =
+        "Highest percentage fall: " + D.sirRanking[0].name + " (−" + D.sirRanking[0].fallPercent + "%). Largest absolute fall: " +
+        la0.name + " (−" + fmt(la0.fall) + ", −" + la0.fallPercent + "%). Ranking covers published final rolls only; draft-stage states are not ranked.";
+      document.getElementById("rankNote").textContent = "";
+      document.getElementById("sirSource").innerHTML = "";
+      return;
+    }
     track("sir_state_selected", { state_code: r.code, state_name: r.name, sir_status: r.status });
     document.getElementById("sirHeading").textContent = r.name + " — What changed in SIR 2026";
     document.getElementById("sirStatus").textContent = STATUS_LABELS[r.status] || r.status;
@@ -404,7 +462,7 @@
       return '<a href="' + src.url + '" rel="noopener">' + src.name + "</a> — " + src.scope;
     }).join("; ") + ". SIR data retrieved " + D.sirRetrievedDate + ".";
   }
-  sirSelect.value = "S29";
+  sirSelect.value = "";
   renderSir();
 
   /* Telangana SIR 2026 detail (ASDD / Greater Hyderabad) — shown when Telangana is selected */

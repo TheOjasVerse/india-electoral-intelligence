@@ -13,7 +13,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css?v=20261228f">
+<link rel="stylesheet" href="styles.css?v=20261228g">
 </head>
 <body>
 <header class="site-header">
@@ -68,11 +68,14 @@
         <span>Select a constituency</span>
         <select id="acSelect"></select>
       </label>
-      <div class="summary-grid" id="acDetailGrid"></div>
-      <h4>Polling booths &amp; votes polled by booth</h4>
-      <div class="summary-grid" id="acBoothGrid"></div>
-      <p class="panel-sub" id="acBoothInfo"></p>
-      <p class="panel-sub" id="acBoothVotesNote"></p>
+      <p class="panel-sub" id="acDetailPrompt">Select a constituency above — or click any row in the table — to see its detail and polling-booth information.</p>
+      <div id="acDetailContent" hidden>
+        <div class="summary-grid" id="acDetailGrid"></div>
+        <h4>Polling booths &amp; votes polled by booth</h4>
+        <div class="summary-grid" id="acBoothGrid"></div>
+        <p class="panel-sub" id="acBoothInfo"></p>
+        <p class="panel-sub" id="acBoothVotesNote"></p>
+      </div>
     </div>
   </section>
 
@@ -188,10 +191,10 @@
   </div>
 </footer>
 
-<script src="analytics.js?v=20261228f"></script>
-<script src="data.js?v=20261228f"></script>
-<script src="booths.js?v=20261228f"></script>
-<script src="app.js?v=20261228f"></script>
-<script src="pwa.js?v=20261228f"></script>
+<script src="analytics.js?v=20261228g"></script>
+<script src="data.js?v=20261228g"></script>
+<script src="booths.js?v=20261228g"></script>
+<script src="app.js?v=20261228g"></script>
+<script src="pwa.js?v=20261228g"></script>
 </body>
 </html>
