@@ -1,6 +1,6 @@
 # India Electoral Intelligence
 
-**Live site:** https://ojasversex.github.io/india-electoral-intelligence/
+**Live site:** https://theojasverse.github.io/india-electoral-intelligence/
 
 ## About the developer
 
