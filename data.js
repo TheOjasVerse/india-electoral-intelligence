@@ -10,7 +10,7 @@ const ELECTION_DATA = {
  "meta": {
   "title": "India Electoral Intelligence",
   "retrievedDate": "26 December 2026",
-  "note": "Static snapshot exported from the India Electoral Intelligence dashboard (Muse). Every figure is labelled by state, dataset and election year; datasets are never mixed. Aggregate statistics only - no individual voter records."
+  "note": "Static snapshot of the India Electoral Intelligence dashboard. Every figure is labelled by state, dataset and election year; datasets are never mixed. Aggregate statistics only - no individual voter records."
  },
  "totals": {
   "states": 31,

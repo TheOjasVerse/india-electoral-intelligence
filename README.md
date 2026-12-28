@@ -1,6 +1,6 @@
 # India Electoral Intelligence
 
-**Live site:** https://muse.ai/s/india-electoral-intelligence-xsp6xwwxrljxhvi/CxJlwnvZCohV4pjrVnNio3ZXVF3C8lrLHH_yFarUOjA
+**Live site:** https://rakesh8971.github.io/india-electoral-intelligence/
 
 An all-India electoral data dashboard built entirely from official Election Commission of India (ECI) and Chief Electoral Officer publications — every figure labelled by state, dataset and election year, never mixed.
 
@@ -44,4 +44,4 @@ This repo holds a standalone, dependency-free static version of the dashboard (p
 - **Constituency-level detail** is bundled for **Telangana (119, 2023 election)**, **Maharashtra (288, 2024)** and **Bihar (243, 2025)** — name, district, category, electors, votes polled, poll %, NOTA, polling stations and winning party where the report provides it. For the other 28 states, the page shows the verified state-level totals and links to the official ECI statistical report for that state. (Telangana constituency polling-station counts come from the CEO Telangana SSR-2025 final roll, 6 Jan 2025 — a separate dataset, labelled as such in the app; winning party is not shown for Telangana in this edition.)
 - **Telangana panels:** SSR-2025 final roll (3,35,27,925 electors, CEO Telangana, 6 Jan 2025) and the SIR 2026 final roll (22 Dec 2026): pre-SIR 3,38,26,448 → final 2,70,35,152 (−67,91,296, −20.08%), the ASDD breakdown (shifted 45,18,963 · absent 11,25,546 · dead 9,22,229 · duplicate 6,70,203 · others 1,02,294) and the Greater Hyderabad breakdown (three districts = −39,37,096, 57.83% of the statewide fall).
 - **Aggregate data only** — no individual voter records (names, EPIC numbers, addresses) are included or searchable, by design.
-- Snapshot retrieved 26 December 2026. The live Muse version (link above) is checked daily against new ECI publications and carries full constituency depth for every state.
+- Snapshot retrieved 26 December 2026.
