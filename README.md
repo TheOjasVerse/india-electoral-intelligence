@@ -9,7 +9,8 @@ An all-India electoral data dashboard built entirely from official Election Comm
 - 95.99 crore electors and 10,98,864 polling stations (sum of each state's latest assembly election, 2022–2026, ECI statistical reports)
 - Per constituency: electors by gender, turnout, NOTA, polling stations, winner, runner-up and margin
 - Filter by state, then district, then constituency
-- Telangana in full depth: 119 constituencies, the complete 36,353-booth SIR 2026 list, the "What changed in SIR" panel (roll down 20.08%) and the Greater Hyderabad breakdown
+- Telangana in full depth: 119 constituencies, the "What changed in SIR" panel and the Greater Hyderabad breakdown
+- A state-aware "What changed in SIR 2026" panel: select any state/UT and the panel shows that state's own SIR 2025–26 figures (pre-SIR, draft and final rolls with dates, gender split and polling stations where published), its status — final roll published, draft-stage only, Special Revision (Assam), or not yet published — and a statewide falls ranking comparing all published final rolls, with the selected state highlighted
 - The 5 UTs without legislative assemblies, with official ECI roll links
 
 ## Data principles
@@ -30,10 +31,10 @@ This repo holds a standalone, dependency-free static version of the dashboard (p
 ### Files
 | File | What it is |
 |---|---|
-| `index.html` | Page structure: header totals, state selector, constituency table, Telangana SIR 2026 panels, sources |
+| `index.html` | Page structure: header totals, state selector, constituency table, state-aware SIR 2026 panel with falls ranking, Telangana SIR detail, sources |
 | `styles.css` | All styling (plain CSS, responsive, no frameworks or CDN links — works fully offline) |
-| `app.js` | Client-side logic: renders the totals, state summaries, searchable constituency table and SIR panels from `data.js` |
-| `data.js` | The dataset (`ELECTION_DATA`): all-India index for 31 states/UTs, constituency detail, and the Telangana SIR 2026 panel data |
+| `app.js` | Client-side logic: renders the totals, state summaries, searchable constituency table and the state-aware SIR panel from `data.js` |
+| `data.js` | The dataset (`ELECTION_DATA`): all-India index for 31 states/UTs, constituency detail, per-state SIR 2025–26 records for all 36 states/UTs with the falls ranking, and the Telangana SIR 2026 detail data |
 
 ### Run it
 - Easiest: open `index.html` in any browser, or
@@ -43,5 +44,6 @@ This repo holds a standalone, dependency-free static version of the dashboard (p
 - **All-India index (all 31 states/UTs):** each state's latest assembly election (2022–2026) — constituencies, districts, electors, votes polled, poll %, NOTA and polling stations, from that election's official ECI statistical report. Totals: 4,122 constituencies · 95,98,99,704 electors · 69,99,24,753 votes polled · 10,98,864 polling stations.
 - **Constituency-level detail** is bundled for **Telangana (119, 2023 election)**, **Maharashtra (288, 2024)** and **Bihar (243, 2025)** — name, district, category, electors, votes polled, poll %, NOTA, polling stations and winning party where the report provides it. For the other 28 states, the page shows the verified state-level totals and links to the official ECI statistical report for that state. (Telangana constituency polling-station counts come from the CEO Telangana SSR-2025 final roll, 6 Jan 2025 — a separate dataset, labelled as such in the app; winning party is not shown for Telangana in this edition.)
 - **Telangana panels:** SSR-2025 final roll (3,35,27,925 electors, CEO Telangana, 6 Jan 2025) and the SIR 2026 final roll (22 Dec 2026): pre-SIR 3,38,26,448 → final 2,70,35,152 (−67,91,296, −20.08%), the ASDD breakdown (shifted 45,18,963 · absent 11,25,546 · dead 9,22,229 · duplicate 6,70,203 · others 1,02,294) and the Greater Hyderabad breakdown (three districts = −39,37,096, 57.83% of the statewide fall).
+- **SIR 2025–26, all states/UTs (retrieved 28 December 2026):** a per-state record for all 36 states/UTs — 28 with a final roll published, 3 at draft stage only (Jharkhand, Maharashtra, NCT of Delhi), Assam under a separate Special Revision, and 4 with no SIR roll published yet (Himachal Pradesh, Jammu & Kashmir, Tripura, Ladakh). Each record carries its own sources. Caveats carried from the source data: 7 states/UTs rest on rounded compiled totals and are marked ≈; West Bengal's final total includes 60,06,675 electors marked 'under adjudication' (excluding them: 6,44,52,609, a fall of 15.9%); Dadra & Nagar Haveli and Daman & Diu carries the dataset's lowest-confidence flag, so its −29.6% is indicative only. The falls ranking covers published final rolls only — highest percentage fall Dadra & Nagar Haveli and Daman & Diu (−29.6%, ≈), largest absolute fall Uttar Pradesh (−2,04,45,300, −13.24%).
 - **Aggregate data only** — no individual voter records (names, EPIC numbers, addresses) are included or searchable, by design.
-- Snapshot retrieved 26 December 2026.
+- Snapshot retrieved 26 December 2026 (SIR records: 28 December 2026).

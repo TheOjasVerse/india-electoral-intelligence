@@ -83,25 +83,91 @@
     }).join("");
     acMeta.textContent = "Showing " + rows.length + " of " + s.constituencies.length + " constituencies — " +
       s.name + " " + s.year + ".";
-    acSource.textContent = "Source: ECI statistical report, " + s.name + " Legislative Assembly Election " + s.year +
+    acSource.innerHTML = "Source: ECI statistical report, " + s.name + " Legislative Assembly Election " + s.year +
       ". Electors, votes polled, poll %, NOTA and winning party are from that election's official report." +
-      (s.code === "S29" ? " Telangana polling-station counts are from the CEO Telangana SSR-2025 final roll (6 Jan 2025) — a separate dataset, labelled as such." : "");
+      (s.code === "S29" ? " Telangana polling-station counts are from the CEO Telangana SSR-2025 final roll (6 Jan 2025) — a separate dataset, labelled as such." : "") +
+      ' Booth (part) lists and per-booth rolls are not published in aggregate form; use the official ECI roll selector for this state: <a href="https://voters.eci.gov.in/download-eroll?stateCode=' +
+      s.code + '" rel="noopener">voters.eci.gov.in — ' + s.name + " roll download</a>.";
   }
 
   select.addEventListener("change", renderState);
   searchEl.addEventListener("input", function () { if (current && current.constituencies) renderAcs(searchEl.value); });
   renderState();
 
-  /* Telangana SIR 2026 panel */
+  /* State-aware SIR 2025-26 panel (data: getsirdata records, retrieved 28 December 2026) */
+  var sirSelect = document.getElementById("sirSelect");
+  Object.keys(D.sirByState).forEach(function (code) {
+    var r = D.sirByState[code];
+    var opt = document.createElement("option");
+    opt.value = code;
+    opt.textContent = r.name;
+    sirSelect.appendChild(opt);
+  });
+  /* Keep the SIR panel in step with the main state selector when it changes. */
+  select.addEventListener("change", function () {
+    if (D.sirByState[select.value]) { sirSelect.value = select.value; renderSir(); }
+  });
+  sirSelect.addEventListener("change", renderSir);
+
+  var STATUS_LABELS = {
+    final: "Final roll published",
+    draft: "Draft roll only — final roll pending",
+    special: "Special Revision (not SIR)",
+    pending: "SIR roll not yet published"
+  };
+
+  function renderSir() {
+    var r = D.sirByState[sirSelect.value];
+    document.getElementById("sirHeading").textContent = r.name + " — What changed in SIR 2026";
+    document.getElementById("sirStatus").textContent = STATUS_LABELS[r.status] || r.status;
+    document.getElementById("sirPhase").textContent = r.phase ? "(" + r.phase + ")" : "";
+    var approx = r.approximate ? "≈ " : "";
+    var cards = "";
+    if (r.preSirElectors != null) cards += statCard(approx + fmt(r.preSirElectors), "Pre-SIR electors" + (r.preSirDate ? " (" + r.preSirDate + ")" : ""));
+    if (r.draftElectors != null) cards += statCard(approx + fmt(r.draftElectors), "Draft roll electors" + (r.draftDate ? " (" + r.draftDate + ")" : ""));
+    if (r.finalElectors != null) cards += statCard(approx + fmt(r.finalElectors), "Final roll electors" + (r.finalDate ? " (" + r.finalDate + ")" : ""));
+    /* Net fall: pre-SIR -> final for final rolls; pre-SIR -> draft at draft stage. */
+    var fallTarget = r.status === "draft" ? r.draftElectors : r.finalElectors;
+    if (r.preSirElectors != null && fallTarget != null) {
+      var fall = r.preSirElectors - fallTarget;
+      var pct = r.reportedFallPercent != null ? r.reportedFallPercent : Math.round(fall / r.preSirElectors * 10000) / 100;
+      cards += statCard("−" + approx + fmt(fall) + " (−" + pct + "%)",
+        r.status === "draft" ? "Fall so far, pre-SIR → draft (final pending)" : "Net fall, pre-SIR → final");
+    }
+    if (r.femaleElectors != null) cards += statCard(fmt(r.femaleElectors), "Women electors (final)");
+    if (r.maleElectors != null) cards += statCard(fmt(r.maleElectors), "Men electors (final)");
+    if (r.otherElectors != null) cards += statCard(fmt(r.otherElectors), "Other electors (final)");
+    if (r.pollingStations != null) cards += statCard(fmt(r.pollingStations), "Polling stations (SIR roll)");
+    if (!cards) cards = '<p class="panel-sub">No SIR roll has been published for ' + r.name + " yet.</p>";
+    document.getElementById("sirGrid").innerHTML = cards;
+    var note = "";
+    if (r.approximate) note += "≈ Figures for this state rest on rounded compiled totals, as marked in the source data. ";
+    if (r.code === "U03") note += "Lowest-confidence figures in this dataset — see the note below. ";
+    if (r.note) note += r.note;
+    document.getElementById("sirNote").textContent = note;
+    document.getElementById("tgSirDetail").hidden = r.code !== "S29";
+    /* Falls ranking, selected state highlighted */
+    document.getElementById("rankBody").innerHTML = D.sirRanking.map(function (x, i) {
+      return '<tr' + (x.code === r.code ? ' class="selected-row"' : "") + "><td>" + (i + 1) + "</td><td>" + x.name +
+        (x.approximate ? " ≈" : "") + '</td><td class="num">' + fmt(x.fall) + '</td><td class="num">−' + x.fallPercent + "%</td></tr>";
+    }).join("");
+    var la = D.sirLargestAbsoluteFall;
+    document.getElementById("rankMeta").textContent =
+      "Highest percentage fall: " + D.sirRanking[0].name + " (−" + D.sirRanking[0].fallPercent + "%). Largest absolute fall: " +
+      la.name + " (−" + fmt(la.fall) + ", −" + la.fallPercent + "%). Ranking covers published final rolls only; draft-stage states are not ranked.";
+    document.getElementById("rankNote").textContent =
+      "≈ = the state's figures rest on rounded compiled totals (7 states/UTs are marked approximate in the source data). " +
+      "West Bengal's final total includes 60,06,675 electors marked 'under adjudication' (excluding them the total is 6,44,52,609, a fall of 15.9%). " +
+      "Dadra & Nagar Haveli and Daman & Diu carries the dataset's lowest-confidence flag: its final total was added up from the published rolls and no official document carrying that total was found, so its −29.6% is indicative only.";
+    document.getElementById("sirSource").innerHTML = "SIR sources for " + r.name + ": " + r.sources.map(function (src) {
+      return '<a href="' + src.url + '" rel="noopener">' + src.name + "</a> — " + src.scope;
+    }).join("; ") + ". SIR data retrieved " + D.sirRetrievedDate + ".";
+  }
+  sirSelect.value = "S29";
+  renderSir();
+
+  /* Telangana SIR 2026 detail (ASDD / Greater Hyderabad) — shown when Telangana is selected */
   var sir = D.telanganaSir2026;
-  document.getElementById("sirGrid").innerHTML =
-    statCard(fmt(sir.preSirElectors), "Pre-SIR electors (" + sir.preSirDate + ")") +
-    statCard(fmt(sir.draftGeneralElectors), "Draft roll general electors (" + sir.draftDate + ")") +
-    statCard(fmt(sir.totalElectors), "Final roll electors (" + sir.publicationDate + ")") +
-    statCard("−" + fmt(sir.netFall) + " (−" + sir.netFallPercent + "%)", "Net fall, pre-SIR → final") +
-    statCard(fmt(sir.femaleElectors), "Women electors (final)") +
-    statCard(fmt(sir.maleElectors), "Men electors (final)") +
-    statCard(fmt(sir.pollingStations), "Polling stations (final roll)");
 
   var a = sir.asdd;
   var asddRows = [["Shifted", a.shifted], ["Absent", a.absent], ["Dead", a.dead], ["Duplicate", a.duplicate], ["Others", a.others], ["Total ASDD", a.total], ["Restored after claims & objections", a.restored]];
@@ -130,7 +196,7 @@
     return "<tr><td>" + c.name + "</td><td>" + c.district + '</td><td class="num">' + fmt(c.asdd) + "</td></tr>";
   }).join("");
 
-  document.getElementById("sirSource").textContent =
+  document.getElementById("tgSirSource").textContent =
     "Sources: CEO Telangana SIR final roll, published " + sir.publicationDate + "; draft roll " + sir.draftDate +
     "; pre-SIR roll as on " + sir.preSirDate + ". Smallest district fall: " + gh.smallestFallDistrict.name +
     " (−" + gh.smallestFallDistrict.fallPercent + "%). Claims & objections between draft and final: " +

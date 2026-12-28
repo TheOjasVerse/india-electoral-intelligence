@@ -1,7 +1,8 @@
 /* India Electoral Intelligence - data.js
  * Sources: Election Commission of India (ECI) statistical reports for each state's latest
  * assembly election (2022-2026); CEO Telangana SSR-2025 final roll (6 Jan 2025) and
- * SIR 2026 final roll (22 Dec 2026) for the Telangana panels.
+ * SIR 2026 final roll (22 Dec 2026) for the Telangana panels; SIR 2025-26 state records
+ * (sirByState, with per-state sources) retrieved 28 December 2026.
  * Constituency-level detail is included for Telangana (119), Maharashtra (288) and Bihar (243);
  * all other states carry their verified state-level totals plus a link to the official ECI report.
  * Aggregate statistics only - no individual voter records.
@@ -8498,5 +8499,1172 @@ const ELECTION_DATA = {
     "url": "https://measurededition.com/e/2026-12-23-am/hyderabad-district-s-final-roll-has-29-97-361-voters-after-sir/"
    }
   ]
- }
+ },
+ "sirByState": {
+  "S01": {
+   "code": "S01",
+   "name": "Andhra Pradesh",
+   "status": "final",
+   "phase": "Phase 3 · 2026",
+   "approximate": false,
+   "preSirElectors": 41627694,
+   "preSirDate": "25 May 2026",
+   "draftElectors": 37138182,
+   "draftDate": "31 July 2026",
+   "finalElectors": 37810059,
+   "finalDate": "22 December 2026",
+   "femaleElectors": null,
+   "maleElectors": null,
+   "otherElectors": null,
+   "pollingStations": 50330,
+   "reportedFallPercent": null,
+   "note": "Final total includes 64,299 service electors; general electors 3,77,45,760.",
+   "sources": [
+    {
+     "name": "PTI via The Samaja — CEO publishes AP final electoral roll",
+     "scope": "Final roll 3,78,10,059; 50,330 polling stations; net fall 38,17,635",
+     "url": "https://thesamaja.com/en/jobs/ceo-publishes-final-electoral-roll-for-andhra-with-378-cr-voters"
+    }
+   ]
+  },
+  "S02": {
+   "code": "S02",
+   "name": "Arunachal Pradesh",
+   "status": "final",
+   "phase": "Phase 3 · 2026",
+   "approximate": true,
+   "preSirElectors": 888000,
+   "preSirDate": null,
+   "draftElectors": null,
+   "draftDate": null,
+   "finalElectors": 696000,
+   "finalDate": "22 September 2026",
+   "femaleElectors": null,
+   "maleElectors": null,
+   "otherElectors": null,
+   "pollingStations": null,
+   "reportedFallPercent": 21.6,
+   "note": "Rounded figures as compiled from CEO/ECI press notes; no precise official total was verified in this research.",
+   "sources": [
+    {
+     "name": "BoothNama — SIR status compilation (from CEO/ECI press notes)",
+     "scope": "Statewise SIR status, draft/final dates and totals compiled from CEO/ECI press notes and news reports, read 28 December 2026",
+     "url": "https://boothnama.in/en/sir/"
+    }
+   ]
+  },
+  "S03": {
+   "code": "S03",
+   "name": "Assam",
+   "status": "special",
+   "phase": "Special Revision · 2025–26 (not SIR)",
+   "approximate": false,
+   "preSirElectors": null,
+   "preSirDate": null,
+   "draftElectors": 25201624,
+   "draftDate": "27 December 2025",
+   "finalElectors": 24958139,
+   "finalDate": "10 February 2026",
+   "femaleElectors": 12475583,
+   "maleElectors": 12482213,
+   "otherElectors": 343,
+   "pollingStations": null,
+   "reportedFallPercent": null,
+   "note": "Assam was not given an SIR; it underwent a separate Special Revision. No pre-revision total was stated in the sources consulted, so no pre→final fall is shown.",
+   "sources": [
+    {
+     "name": "BoothNama — SIR status compilation (from CEO/ECI press notes)",
+     "scope": "Statewise SIR status, draft/final dates and totals compiled from CEO/ECI press notes and news reports, read 28 December 2026",
+     "url": "https://boothnama.in/en/sir/"
+    }
+   ]
+  },
+  "S04": {
+   "code": "S04",
+   "name": "Bihar",
+   "status": "final",
+   "phase": "Phase 1 · 2025",
+   "approximate": false,
+   "preSirElectors": 78969844,
+   "preSirDate": "24 June 2025",
+   "draftElectors": null,
+   "draftDate": null,
+   "finalElectors": 74192357,
+   "finalDate": "30 September 2025",
+   "femaleElectors": 34982828,
+   "maleElectors": 39207804,
+   "otherElectors": 1725,
+   "pollingStations": 90712,
+   "reportedFallPercent": null,
+   "note": "Final figure is general electors; including 1,63,619 service electors the final roll totals 7,43,55,976. The draft roll (1 August 2025) left out about 65 lakh names (≈7.24 crore on the draft) as reported; no precise draft total is used here.",
+   "sources": [
+    {
+     "name": "CEO Bihar — SIR final roll, Format 2B (official)",
+     "scope": "Final-roll total electors 7,41,92,357 (general)",
+     "url": "http://ceoelection.bihar.gov.in/PDF/Year_2025/Format1-8/Format_2B.pdf"
+    },
+    {
+     "name": "HT syndication of ECI figures — Bihar SIR",
+     "scope": "Pre-SIR 7,89,69,844; draft 1 Aug 2025; final male/female split",
+     "url": "https://www.htsyndication.com/ht-patna/article/72.4mn-voters-in-final-bihar-electoral-roll%3A-ec/93695718"
+    }
+   ]
+  },
+  "S26": {
+   "code": "S26",
+   "name": "Chhattisgarh",
+   "status": "final",
+   "phase": "Phase 2 · 2025–26",
+   "approximate": false,
+   "preSirElectors": 21230737,
+   "preSirDate": "27 October 2025",
+   "draftElectors": 18495920,
+   "draftDate": "23 December 2025",
+   "finalElectors": 18730914,
+   "finalDate": "21 February 2026",
+   "femaleElectors": null,
+   "maleElectors": null,
+   "otherElectors": null,
+   "pollingStations": null,
+   "reportedFallPercent": null,
+   "note": "The male/female split of the final roll was not found in the sources consulted, so no gender cards are shown.",
+   "sources": [
+    {
+     "name": "IANS via Pune.News — Chhattisgarh final electoral roll",
+     "scope": "Final roll 1,87,30,914; pre-SIR and draft totals",
+     "url": "https://pune.news/nation/eci-publishes-final-electoral-roll-for-chhattisgarh-total-voters-at-18730914-419030/"
+    }
+   ]
+  },
+  "S05": {
+   "code": "S05",
+   "name": "Goa",
+   "status": "final",
+   "phase": "Phase 2 · 2025–26",
+   "approximate": false,
+   "preSirElectors": 1185034,
+   "preSirDate": "27 October 2025",
+   "draftElectors": 1084992,
+   "draftDate": "16 December 2025",
+   "finalElectors": 1057566,
+   "finalDate": "21 February 2026",
+   "femaleElectors": null,
+   "maleElectors": null,
+   "otherElectors": null,
+   "pollingStations": 1731,
+   "reportedFallPercent": null,
+   "note": "Polling stations after rationalisation, per the CEO Goa press brief of 21 February 2026.",
+   "sources": [
+    {
+     "name": "CEO Goa — press brief, final roll 21.02.2026 (via CEO Goa)",
+     "scope": "Final roll 10,57,566; 1,731 polling stations; draft and pre-SIR totals",
+     "url": "https://www.instagram.com/p/DVA6doAkyZI/"
+    }
+   ]
+  },
+  "S06": {
+   "code": "S06",
+   "name": "Gujarat",
+   "status": "final",
+   "phase": "Phase 2 · 2025–26",
+   "approximate": false,
+   "preSirElectors": 50843436,
+   "preSirDate": "27 October 2025",
+   "draftElectors": 43470109,
+   "draftDate": "19 December 2025",
+   "finalElectors": 44030725,
+   "finalDate": "17 February 2026",
+   "femaleElectors": 21312329,
+   "maleElectors": 22717366,
+   "otherElectors": 1030,
+   "pollingStations": null,
+   "reportedFallPercent": null,
+   "note": "Gender split as given in the CEO's later statement describing the February final roll.",
+   "sources": [
+    {
+     "name": "Bhaskar English — Gujarat SIR final roll",
+     "scope": "Final roll publication and totals as reported from CEO figures",
+     "url": "https://www.bhaskarenglish.in/local/gujarat/news/gujarat-local-body-polls-voter-list-published-today-137223069.html"
+    },
+    {
+     "name": "BoothNama — SIR status compilation (from CEO/ECI press notes)",
+     "scope": "Statewise SIR status, draft/final dates and totals compiled from CEO/ECI press notes and news reports, read 28 December 2026",
+     "url": "https://boothnama.in/en/sir/"
+    }
+   ]
+  },
+  "S07": {
+   "code": "S07",
+   "name": "Haryana",
+   "status": "final",
+   "phase": "Phase 3 · 2026",
+   "approximate": false,
+   "preSirElectors": 20655929,
+   "preSirDate": null,
+   "draftElectors": null,
+   "draftDate": null,
+   "finalElectors": 17442265,
+   "finalDate": "22 December 2026",
+   "femaleElectors": 8182198,
+   "maleElectors": 9259736,
+   "otherElectors": 331,
+   "pollingStations": null,
+   "reportedFallPercent": null,
+   "note": "The draft-roll total was not found in the sources consulted, so no draft card is shown.",
+   "sources": [
+    {
+     "name": "Netakaun — SIR final voter list 2026 (Haryana figures via Bhaskar Digital)",
+     "scope": "Haryana final roll 1,74,42,265 with gender split; pre-SIR total; net fall 32,13,664",
+     "url": "https://netakaun.com/en/india/sir-final-voter-list-2026"
+    }
+   ]
+  },
+  "S08": {
+   "code": "S08",
+   "name": "Himachal Pradesh",
+   "status": "pending",
+   "phase": "Not yet scheduled",
+   "approximate": false,
+   "preSirElectors": null,
+   "preSirDate": null,
+   "draftElectors": null,
+   "draftDate": null,
+   "finalElectors": null,
+   "finalDate": null,
+   "femaleElectors": null,
+   "maleElectors": null,
+   "otherElectors": null,
+   "pollingStations": null,
+   "reportedFallPercent": null,
+   "note": "The ECI has not announced an SIR schedule for Himachal Pradesh yet (schedule to be announced later, citing weather). No SIR draft or final roll has been published.",
+   "sources": [
+    {
+     "name": "BoothNama — SIR status compilation (from CEO/ECI press notes)",
+     "scope": "Statewise SIR status, draft/final dates and totals compiled from CEO/ECI press notes and news reports, read 28 December 2026",
+     "url": "https://boothnama.in/en/sir/"
+    }
+   ]
+  },
+  "U08": {
+   "code": "U08",
+   "name": "Jammu & Kashmir",
+   "status": "pending",
+   "phase": "Not yet scheduled",
+   "approximate": false,
+   "preSirElectors": null,
+   "preSirDate": null,
+   "draftElectors": null,
+   "draftDate": null,
+   "finalElectors": null,
+   "finalDate": null,
+   "femaleElectors": null,
+   "maleElectors": null,
+   "otherElectors": null,
+   "pollingStations": null,
+   "reportedFallPercent": null,
+   "note": "The ECI has not announced an SIR schedule for Jammu & Kashmir yet (schedule to be announced later, citing weather). No SIR draft or final roll has been published.",
+   "sources": [
+    {
+     "name": "BoothNama — SIR status compilation (from CEO/ECI press notes)",
+     "scope": "Statewise SIR status, draft/final dates and totals compiled from CEO/ECI press notes and news reports, read 28 December 2026",
+     "url": "https://boothnama.in/en/sir/"
+    }
+   ]
+  },
+  "S27": {
+   "code": "S27",
+   "name": "Jharkhand",
+   "status": "draft",
+   "phase": "Phase 3 · 2026",
+   "approximate": true,
+   "preSirElectors": 26500000,
+   "preSirDate": null,
+   "draftElectors": 22100000,
+   "draftDate": "5 August 2026",
+   "finalElectors": null,
+   "finalDate": null,
+   "femaleElectors": null,
+   "maleElectors": null,
+   "otherElectors": null,
+   "pollingStations": null,
+   "reportedFallPercent": 16.5,
+   "note": "Rounded figures as compiled from CEO/ECI press notes. The final roll was due 29 December 2026 (PTI quoting the CEO) and had not been published at the research date.",
+   "sources": [
+    {
+     "name": "BoothNama — SIR status compilation (from CEO/ECI press notes)",
+     "scope": "Statewise SIR status, draft/final dates and totals compiled from CEO/ECI press notes and news reports, read 28 December 2026",
+     "url": "https://boothnama.in/en/sir/"
+    }
+   ]
+  },
+  "S10": {
+   "code": "S10",
+   "name": "Karnataka",
+   "status": "final",
+   "phase": "Phase 3 · 2026",
+   "approximate": false,
+   "preSirElectors": 55432314,
+   "preSirDate": "16 June 2026",
+   "draftElectors": 44680151,
+   "draftDate": "24 August 2026",
+   "finalElectors": 45500011,
+   "finalDate": "27 October 2026",
+   "femaleElectors": 22914063,
+   "maleElectors": 22583107,
+   "otherElectors": 2841,
+   "pollingStations": null,
+   "reportedFallPercent": null,
+   "note": "Draft total includes service electors (general 4,46,35,975). Gender split as reported from the CEO's figures; one report gives slightly different male/female counts (2,25,40,493 / 2,29,12,355).",
+   "sources": [
+    {
+     "name": "NewKerala — Karnataka SIR final electoral roll",
+     "scope": "Final roll 4,55,00,011; pre-SIR and draft totals; net fall 99,32,303",
+     "url": "https://www.newkerala.com/news/a/karnataka-sir-final-electoral-roll-records-455-crore-553.htm"
+    }
+   ]
+  },
+  "S11": {
+   "code": "S11",
+   "name": "Kerala",
+   "status": "final",
+   "phase": "Phase 2 · 2025–26",
+   "approximate": false,
+   "preSirElectors": 27850855,
+   "preSirDate": "27 October 2025",
+   "draftElectors": 25442352,
+   "draftDate": "23 December 2025",
+   "finalElectors": 26953644,
+   "finalDate": "21 February 2026",
+   "femaleElectors": 13827319,
+   "maleElectors": 13126048,
+   "otherElectors": 277,
+   "pollingStations": null,
+   "reportedFallPercent": null,
+   "note": "One report gives the final third-gender count as 227; 277 is as reported by PTI / Hindu BusinessLine.",
+   "sources": [
+    {
+     "name": "Hindu BusinessLine / PTI — Kerala final electoral roll published",
+     "scope": "Final roll 2,69,53,644 with gender split; draft and pre-SIR totals",
+     "url": "https://www.thehindubusinessline.com/news/national/final-electoral-roll-published-in-kerala-total-voters-stand-at-269-crore-after-revision/article70659839.ece/amp/"
+    }
+   ]
+  },
+  "S12": {
+   "code": "S12",
+   "name": "Madhya Pradesh",
+   "status": "final",
+   "phase": "Phase 2 · 2025–26",
+   "approximate": false,
+   "preSirElectors": 57406143,
+   "preSirDate": "27 October 2025",
+   "draftElectors": 53131983,
+   "draftDate": "23 December 2025",
+   "finalElectors": 53981065,
+   "finalDate": "21 February 2026",
+   "femaleElectors": 26075186,
+   "maleElectors": 27904975,
+   "otherElectors": 904,
+   "pollingStations": null,
+   "reportedFallPercent": null,
+   "note": null,
+   "sources": [
+    {
+     "name": "IANS / ECI press note via Pune.News — MP final electoral roll",
+     "scope": "Final roll 5,39,81,065; pre-SIR, draft and gender split",
+     "url": "https://pune.news/nation/eci-publishes-final-electoral-rolls-for-madhya-pradesh-total-voters-stand-at-53981065-419132/"
+    }
+   ]
+  },
+  "S13": {
+   "code": "S13",
+   "name": "Maharashtra",
+   "status": "draft",
+   "phase": "Phase 3 · 2026",
+   "approximate": false,
+   "preSirElectors": 97854049,
+   "preSirDate": null,
+   "draftElectors": 77165562,
+   "draftDate": "31 August 2026",
+   "finalElectors": null,
+   "finalDate": null,
+   "femaleElectors": null,
+   "maleElectors": null,
+   "otherElectors": null,
+   "pollingStations": null,
+   "reportedFallPercent": null,
+   "note": "2,06,88,487 names were left out of the draft roll. The final roll was due 22 December 2026; a later report says it moved to 1 February 2027, and no final figure had been published as of 28 December 2026.",
+   "sources": [
+    {
+     "name": "The Hindu — Phase-3 draft rolls report, via Samachar IAS",
+     "scope": "Maharashtra pre-SIR 9,78,54,049 and draft 7,71,65,562, 31 August 2026",
+     "url": "https://samacharias.com/news/2026-09-01/over-6-cr-names-deleted-so-far-in-third-4fad97/"
+    },
+    {
+     "name": "BoothNama — SIR status compilation (from CEO/ECI press notes)",
+     "scope": "Statewise SIR status, draft/final dates and totals compiled from CEO/ECI press notes and news reports, read 28 December 2026",
+     "url": "https://boothnama.in/en/sir/"
+    }
+   ]
+  },
+  "S14": {
+   "code": "S14",
+   "name": "Manipur",
+   "status": "final",
+   "phase": "Phase 3 · 2026",
+   "approximate": true,
+   "preSirElectors": 2093000,
+   "preSirDate": null,
+   "draftElectors": null,
+   "draftDate": null,
+   "finalElectors": 1961000,
+   "finalDate": "6 September 2026",
+   "femaleElectors": null,
+   "maleElectors": null,
+   "otherElectors": null,
+   "pollingStations": null,
+   "reportedFallPercent": 6.3,
+   "note": "Rounded figures as compiled from CEO/ECI press notes; one indirect source gives the precise final total as 19,60,620.",
+   "sources": [
+    {
+     "name": "BoothNama — SIR status compilation (from CEO/ECI press notes)",
+     "scope": "Statewise SIR status, draft/final dates and totals compiled from CEO/ECI press notes and news reports, read 28 December 2026",
+     "url": "https://boothnama.in/en/sir/"
+    }
+   ]
+  },
+  "S15": {
+   "code": "S15",
+   "name": "Meghalaya",
+   "status": "final",
+   "phase": "Phase 3 · 2026",
+   "approximate": true,
+   "preSirElectors": 2350000,
+   "preSirDate": null,
+   "draftElectors": null,
+   "draftDate": null,
+   "finalElectors": 2184000,
+   "finalDate": "26 October 2026",
+   "femaleElectors": null,
+   "maleElectors": null,
+   "otherElectors": null,
+   "pollingStations": null,
+   "reportedFallPercent": 7,
+   "note": "Rounded figures as compiled from CEO/ECI press notes; no precise official total was verified in this research.",
+   "sources": [
+    {
+     "name": "BoothNama — SIR status compilation (from CEO/ECI press notes)",
+     "scope": "Statewise SIR status, draft/final dates and totals compiled from CEO/ECI press notes and news reports, read 28 December 2026",
+     "url": "https://boothnama.in/en/sir/"
+    }
+   ]
+  },
+  "S16": {
+   "code": "S16",
+   "name": "Mizoram",
+   "status": "final",
+   "phase": "Phase 3 · 2026",
+   "approximate": false,
+   "preSirElectors": null,
+   "preSirDate": null,
+   "draftElectors": 828906,
+   "draftDate": null,
+   "finalElectors": 835869,
+   "finalDate": "7 September 2026",
+   "femaleElectors": 432689,
+   "maleElectors": 403179,
+   "otherElectors": 1,
+   "pollingStations": null,
+   "reportedFallPercent": null,
+   "note": "The pre-SIR total was published only in rounded form (≈8.75 lakh), so no exact net fall is shown; the final roll is slightly above the draft after claims and objections.",
+   "sources": [
+    {
+     "name": "Mizoram DIPR (official) — SIR final electoral roll published",
+     "scope": "Final roll 8,35,869 with gender split; draft 8,28,906",
+     "url": "https://dipr.mizoram.gov.in/post/sir-final-electoral-roll-published-mizoram-ceo-addresses-press"
+    }
+   ]
+  },
+  "S17": {
+   "code": "S17",
+   "name": "Nagaland",
+   "status": "final",
+   "phase": "Phase 3 · 2026",
+   "approximate": false,
+   "preSirElectors": 1357208,
+   "preSirDate": null,
+   "draftElectors": 1206457,
+   "draftDate": "20 September 2026",
+   "finalElectors": 1223878,
+   "finalDate": "22 December 2026",
+   "femaleElectors": 613927,
+   "maleElectors": 602940,
+   "otherElectors": 2,
+   "pollingStations": null,
+   "reportedFallPercent": null,
+   "note": "Final total includes 7,009 service electors (general electors 12,16,869); the draft figure shown also includes service electors (general 11,99,456).",
+   "sources": [
+    {
+     "name": "Nagaland Post (DIPR report) — final electoral roll published",
+     "scope": "Final roll 12,23,878 with general/service and gender split; draft total",
+     "url": "https://nagalandpost.com/final-electoral-roll-published-with-12-23-lakh-electors-in-nagaland/"
+    }
+   ]
+  },
+  "S18": {
+   "code": "S18",
+   "name": "Odisha",
+   "status": "final",
+   "phase": "Phase 3 · 2026",
+   "approximate": true,
+   "preSirElectors": 33400000,
+   "preSirDate": null,
+   "draftElectors": null,
+   "draftDate": null,
+   "finalElectors": 31600000,
+   "finalDate": "21 September 2026",
+   "femaleElectors": null,
+   "maleElectors": null,
+   "otherElectors": null,
+   "pollingStations": null,
+   "reportedFallPercent": 5.3,
+   "note": "Rounded figures as compiled from CEO/ECI press notes; no precise official total was verified in this research. The draft roll (5 July 2026) left out 20.13 lakh names.",
+   "sources": [
+    {
+     "name": "BoothNama — SIR status compilation (from CEO/ECI press notes)",
+     "scope": "Statewise SIR status, draft/final dates and totals compiled from CEO/ECI press notes and news reports, read 28 December 2026",
+     "url": "https://boothnama.in/en/sir/"
+    }
+   ]
+  },
+  "U05": {
+   "code": "U05",
+   "name": "NCT of Delhi",
+   "status": "draft",
+   "phase": "Phase 3 · 2026",
+   "approximate": false,
+   "preSirElectors": 14510299,
+   "preSirDate": null,
+   "draftElectors": 9753577,
+   "draftDate": "31 August 2026",
+   "finalElectors": null,
+   "finalDate": null,
+   "femaleElectors": null,
+   "maleElectors": null,
+   "otherElectors": null,
+   "pollingStations": null,
+   "reportedFallPercent": null,
+   "note": "Final roll moved to 31 January / 1 February 2027 after a Supreme Court order of 16 December 2026 (reports differ by a day). The draft-stage fall of 32.8% is the largest recorded at any stage so far, but it is a draft figure — the final roll will differ.",
+   "sources": [
+    {
+     "name": "The Hindu — Phase-3 draft rolls report, via Samachar IAS",
+     "scope": "Delhi and Maharashtra pre-SIR and draft totals, 31 August 2026",
+     "url": "https://samacharias.com/news/2026-09-01/over-6-cr-names-deleted-so-far-in-third-4fad97/"
+    },
+    {
+     "name": "BoothNama — SIR status compilation (from CEO/ECI press notes)",
+     "scope": "Statewise SIR status, draft/final dates and totals compiled from CEO/ECI press notes and news reports, read 28 December 2026",
+     "url": "https://boothnama.in/en/sir/"
+    }
+   ]
+  },
+  "S19": {
+   "code": "S19",
+   "name": "Punjab",
+   "status": "final",
+   "phase": "Phase 3 · 2026",
+   "approximate": false,
+   "preSirElectors": 21461043,
+   "preSirDate": "9 June 2026",
+   "draftElectors": 19394435,
+   "draftDate": "13 August 2026",
+   "finalElectors": 20100727,
+   "finalDate": "12 October 2026",
+   "femaleElectors": 9724195,
+   "maleElectors": 10376026,
+   "otherElectors": 506,
+   "pollingStations": 25332,
+   "reportedFallPercent": null,
+   "note": "Polling stations after rationalisation (up from 24,453).",
+   "sources": [
+    {
+     "name": "CEO Punjab release via WebIndia123 — Punjab final roll",
+     "scope": "Final roll 2,01,00,727 with gender split; 25,332 polling stations; draft and pre-SIR totals",
+     "url": "http://news.webindia123.com/news/articles/India/20261012/4510062.html"
+    }
+   ]
+  },
+  "S20": {
+   "code": "S20",
+   "name": "Rajasthan",
+   "status": "final",
+   "phase": "Phase 2 · 2025–26",
+   "approximate": false,
+   "preSirElectors": 54656215,
+   "preSirDate": "27 October 2025",
+   "draftElectors": 50471324,
+   "draftDate": "16 December 2025",
+   "finalElectors": 51519929,
+   "finalDate": "21 February 2026",
+   "femaleElectors": 24561486,
+   "maleElectors": 26957881,
+   "otherElectors": 562,
+   "pollingStations": null,
+   "reportedFallPercent": null,
+   "note": "Excludes Anta AC, whose SIR was deferred for a by-election (its final roll was due separately). A PUCL analysis of the published rolls gives 5,15,13,962 — 5,967 lower than the CEO release figure used here.",
+   "sources": [
+    {
+     "name": "CEO Rajasthan — final-roll electors by district & AC, 21.02.2026 (official)",
+     "scope": "Official final-roll elector table (199 ACs, excl. Anta)",
+     "url": "https://election.rajasthan.gov.in/Elector%20Statics/Electors%20District%20with%20AC%2021.02.2026.pdf"
+    },
+    {
+     "name": "NewKerala — Rajasthan SIR final voter list (CEO release)",
+     "scope": "Pre-SIR, draft and final totals with gender split",
+     "url": "https://www.newkerala.com/news/a/rajasthan-sir-2026-complete-ec-publishes-final-voter-658.htm"
+    }
+   ]
+  },
+  "S21": {
+   "code": "S21",
+   "name": "Sikkim",
+   "status": "final",
+   "phase": "Phase 3 · 2026",
+   "approximate": true,
+   "preSirElectors": 471000,
+   "preSirDate": null,
+   "draftElectors": null,
+   "draftDate": null,
+   "finalElectors": 418000,
+   "finalDate": "6 September 2026",
+   "femaleElectors": null,
+   "maleElectors": null,
+   "otherElectors": null,
+   "pollingStations": null,
+   "reportedFallPercent": 11.2,
+   "note": "Rounded figures as compiled from CEO/ECI press notes; no precise official total was verified in this research.",
+   "sources": [
+    {
+     "name": "BoothNama — SIR status compilation (from CEO/ECI press notes)",
+     "scope": "Statewise SIR status, draft/final dates and totals compiled from CEO/ECI press notes and news reports, read 28 December 2026",
+     "url": "https://boothnama.in/en/sir/"
+    }
+   ]
+  },
+  "S22": {
+   "code": "S22",
+   "name": "Tamil Nadu",
+   "status": "final",
+   "phase": "Phase 2 · 2025–26",
+   "approximate": false,
+   "preSirElectors": 64114587,
+   "preSirDate": "27 October 2025",
+   "draftElectors": 54376756,
+   "draftDate": "19 December 2025",
+   "finalElectors": 56707380,
+   "finalDate": "23 February 2026",
+   "femaleElectors": 28960838,
+   "maleElectors": 27738925,
+   "otherElectors": 7617,
+   "pollingStations": null,
+   "reportedFallPercent": null,
+   "note": null,
+   "sources": [
+    {
+     "name": "Hindu BusinessLine — Tamil Nadu final roll after SIR (CEO figures)",
+     "scope": "Pre-SIR, draft and final totals; 74.07 lakh net fall; final gender split",
+     "url": "https://www.thehindubusinessline.com/news/tamil-nadu-electoral-roll-trimmed-to-567-crore-voters-after-sir-74-lakh-names-deleted/article70666591.ece"
+    }
+   ]
+  },
+  "S29": {
+   "code": "S29",
+   "name": "Telangana",
+   "status": "final",
+   "phase": "Phase 3 · 2026",
+   "approximate": false,
+   "preSirElectors": 33826448,
+   "preSirDate": "10 June 2026",
+   "draftElectors": 26487213,
+   "draftDate": "17 August 2026",
+   "finalElectors": 27035152,
+   "finalDate": "22 December 2026",
+   "femaleElectors": 13712653,
+   "maleElectors": 13320914,
+   "otherElectors": 1585,
+   "pollingStations": 36353,
+   "reportedFallPercent": null,
+   "note": "As integrated in this dashboard's Telangana section: final total = 2,70,18,911 general + 16,241 service electors; net fall −67,91,296 (−20.08%). Draft card shows draft general electors.",
+   "sources": [
+    {
+     "name": "Hyderabad Mail — Telangana voter count falls after SIR (CEO report)",
+     "scope": "Pre-SIR, ASDD, draft-to-final reconciliation and final totals",
+     "url": "https://hyderabadmail.com/telangana-voter-count-falls-68-lakh-after-sir/"
+    }
+   ]
+  },
+  "S23": {
+   "code": "S23",
+   "name": "Tripura",
+   "status": "pending",
+   "phase": "Phase 3 · deferred",
+   "approximate": false,
+   "preSirElectors": null,
+   "preSirDate": null,
+   "draftElectors": null,
+   "draftDate": null,
+   "finalElectors": null,
+   "finalDate": null,
+   "femaleElectors": null,
+   "maleElectors": null,
+   "otherElectors": null,
+   "pollingStations": null,
+   "reportedFallPercent": null,
+   "note": "Tripura's SIR was deferred twice; enumeration was rescheduled to 26 December 2026 – 25 January 2027, with the draft roll due 1 February 2027 and the final roll due 7 April 2027. No SIR roll has been published yet.",
+   "sources": [
+    {
+     "name": "BoothNama — SIR status compilation (from CEO/ECI press notes)",
+     "scope": "Statewise SIR status, draft/final dates and totals compiled from CEO/ECI press notes and news reports, read 28 December 2026",
+     "url": "https://boothnama.in/en/sir/"
+    }
+   ]
+  },
+  "S24": {
+   "code": "S24",
+   "name": "Uttar Pradesh",
+   "status": "final",
+   "phase": "Phase 2 · 2025–26",
+   "approximate": false,
+   "preSirElectors": 154430092,
+   "preSirDate": "27 October 2025",
+   "draftElectors": 125556025,
+   "draftDate": "6 January 2026",
+   "finalElectors": 133984792,
+   "finalDate": "10 April 2026",
+   "femaleElectors": 60909525,
+   "maleElectors": 73071071,
+   "otherElectors": 4206,
+   "pollingStations": null,
+   "reportedFallPercent": null,
+   "note": "Largest absolute fall in any published final SIR roll. One report gives male electors as 7,30,71,061 (10 fewer); the figure here is as reported by PTI from the CEO.",
+   "sources": [
+    {
+     "name": "PTI — UP final roll after SIR (CEO Navdeep Rinwa), via Glance",
+     "scope": "Final roll 13,39,84,792 with gender split; pre-SIR and draft totals",
+     "url": "https://trends.glance.com/story/articles/India_News/IN/en/pti/f-8b070c46fc-5711e916-8276-5c8e-9df2-61831120a070?utm_source=g&summary=false&utm_medium=v&sr=Glance&gpid=%24GPID&sdkv=%24BUILD_VERSION&gl_imp_id=%24IMP_ID&media_version=7050505&wpid=glc_380106&country_code=VN&isSupportAsia=true&pagesource=more_stories_you_might_enjoy"
+    }
+   ]
+  },
+  "S28": {
+   "code": "S28",
+   "name": "Uttarakhand",
+   "status": "final",
+   "phase": "Phase 3 · 2026",
+   "approximate": false,
+   "preSirElectors": 7960762,
+   "preSirDate": "8 June 2026",
+   "draftElectors": null,
+   "draftDate": null,
+   "finalElectors": 7158949,
+   "finalDate": "3 October 2026",
+   "femaleElectors": 3421036,
+   "maleElectors": 3737701,
+   "otherElectors": 212,
+   "pollingStations": 12543,
+   "reportedFallPercent": null,
+   "note": "Draft roll was published 14 July 2026; its total was not in the press-note text consulted, so no draft card is shown.",
+   "sources": [
+    {
+     "name": "CEO Uttarakhand — Press Note 63/2026, SIR final roll (official)",
+     "scope": "Final roll 71,58,949 with gender split; 12,543 polling stations; pre-SIR 79,60,762",
+     "url": "https://cdnbbsr.s3waas.gov.in/s3cbf8710b43df3f2c1553e649403426df/uploads/2026/10/202610031173939115.pdf"
+    }
+   ]
+  },
+  "S25": {
+   "code": "S25",
+   "name": "West Bengal",
+   "status": "final",
+   "phase": "Phase 2 · 2025–26",
+   "approximate": false,
+   "preSirElectors": 76637529,
+   "preSirDate": "27 October 2025",
+   "draftElectors": 70816630,
+   "draftDate": "16 December 2025",
+   "finalElectors": 70459284,
+   "finalDate": "28 February 2026",
+   "femaleElectors": null,
+   "maleElectors": null,
+   "otherElectors": null,
+   "pollingStations": null,
+   "reportedFallPercent": null,
+   "note": "The final total shown includes 60,06,675 electors marked 'under adjudication'; excluding them, the CEO press-note table totals 6,44,52,609 — a fall of 15.9%. The published male/female split (3,28,10,872 / 3,16,40,585) is for the excluding figure only, so no gender cards are shown here.",
+   "sources": [
+    {
+     "name": "Hindu BusinessLine — West Bengal SIR final list (CEO figures)",
+     "scope": "Final total 7,04,59,284 including 60.06 lakh under adjudication; net deletion 61.78 lakh",
+     "url": "https://www.thehindubusinessline.com/news/national/west-bengal-sir-final-voter-list-over-6178-lakh-names-deleted-60-lakh-under-adjudication/article70688855.ece/amp/"
+    },
+    {
+     "name": "BoothNama — SIR status compilation (from CEO/ECI press notes)",
+     "scope": "Statewise SIR status, draft/final dates and totals compiled from CEO/ECI press notes and news reports, read 28 December 2026",
+     "url": "https://boothnama.in/en/sir/"
+    }
+   ]
+  },
+  "U01": {
+   "code": "U01",
+   "name": "Andaman & Nicobar Islands",
+   "status": "final",
+   "phase": "Phase 2 · 2025–26",
+   "approximate": false,
+   "preSirElectors": 310404,
+   "preSirDate": "27 October 2025",
+   "draftElectors": 246390,
+   "draftDate": "23 December 2025",
+   "finalElectors": 258040,
+   "finalDate": "21 February 2026",
+   "femaleElectors": 127622,
+   "maleElectors": 130415,
+   "otherElectors": 3,
+   "pollingStations": null,
+   "reportedFallPercent": null,
+   "note": null,
+   "sources": [
+    {
+     "name": "Andaman Sheekha — CEO A&N final-roll press note",
+     "scope": "Final roll 2,58,040 with gender split; draft and pre-SIR totals",
+     "url": "https://andamansheekha.com/152194/"
+    }
+   ]
+  },
+  "U02": {
+   "code": "U02",
+   "name": "Chandigarh",
+   "status": "final",
+   "phase": "Phase 3 · 2026",
+   "approximate": true,
+   "preSirElectors": 516000,
+   "preSirDate": null,
+   "draftElectors": null,
+   "draftDate": null,
+   "finalElectors": 460000,
+   "finalDate": "22 September 2026",
+   "femaleElectors": null,
+   "maleElectors": null,
+   "otherElectors": null,
+   "pollingStations": null,
+   "reportedFallPercent": 10.9,
+   "note": "Rounded figures as compiled from CEO/ECI press notes; no precise official total was verified in this research.",
+   "sources": [
+    {
+     "name": "BoothNama — SIR status compilation (from CEO/ECI press notes)",
+     "scope": "Statewise SIR status, draft/final dates and totals compiled from CEO/ECI press notes and news reports, read 28 December 2026",
+     "url": "https://boothnama.in/en/sir/"
+    }
+   ]
+  },
+  "U03": {
+   "code": "U03",
+   "name": "Dadra & Nagar Haveli and Daman & Diu",
+   "status": "final",
+   "phase": "Phase 3 · 2026",
+   "approximate": true,
+   "preSirElectors": 428000,
+   "preSirDate": null,
+   "draftElectors": null,
+   "draftDate": null,
+   "finalElectors": 296000,
+   "finalDate": "11 September 2026",
+   "femaleElectors": null,
+   "maleElectors": null,
+   "otherElectors": null,
+   "pollingStations": null,
+   "reportedFallPercent": 29.6,
+   "note": "Lowest-confidence figures in this dataset: the compiler states the final total was added up from the published rolls and no official document carrying this total was found. Treat the −29.6% as indicative only.",
+   "sources": [
+    {
+     "name": "BoothNama — SIR status compilation (from CEO/ECI press notes)",
+     "scope": "Statewise SIR status, draft/final dates and totals compiled from CEO/ECI press notes and news reports, read 28 December 2026",
+     "url": "https://boothnama.in/en/sir/"
+    }
+   ]
+  },
+  "U09": {
+   "code": "U09",
+   "name": "Ladakh",
+   "status": "pending",
+   "phase": "Not yet scheduled",
+   "approximate": false,
+   "preSirElectors": null,
+   "preSirDate": null,
+   "draftElectors": null,
+   "draftDate": null,
+   "finalElectors": null,
+   "finalDate": null,
+   "femaleElectors": null,
+   "maleElectors": null,
+   "otherElectors": null,
+   "pollingStations": null,
+   "reportedFallPercent": null,
+   "note": "The ECI has not announced an SIR schedule for Ladakh yet. No SIR draft or final roll has been published.",
+   "sources": [
+    {
+     "name": "BoothNama — SIR status compilation (from CEO/ECI press notes)",
+     "scope": "Statewise SIR status, draft/final dates and totals compiled from CEO/ECI press notes and news reports, read 28 December 2026",
+     "url": "https://boothnama.in/en/sir/"
+    }
+   ]
+  },
+  "U06": {
+   "code": "U06",
+   "name": "Lakshadweep",
+   "status": "final",
+   "phase": "Phase 2 · 2025–26",
+   "approximate": false,
+   "preSirElectors": 57813,
+   "preSirDate": "27 October 2025",
+   "draftElectors": 56384,
+   "draftDate": "16 December 2025",
+   "finalElectors": 57607,
+   "finalDate": "14 February 2026",
+   "femaleElectors": 28385,
+   "maleElectors": 29222,
+   "otherElectors": 0,
+   "pollingStations": null,
+   "reportedFallPercent": null,
+   "note": "Smallest SIR fall anywhere — the final roll is only 206 electors below the pre-SIR roll.",
+   "sources": [
+    {
+     "name": "IANS via HiIndia — Lakshadweep final roll (CEO Kavaratti)",
+     "scope": "Final roll 57,607 with gender split; draft and pre-SIR totals",
+     "url": "https://hiindia.com/lakshadweep-electorate-stands-at-57607-after-final-roll-publication/"
+    }
+   ]
+  },
+  "U07": {
+   "code": "U07",
+   "name": "Puducherry",
+   "status": "final",
+   "phase": "Phase 2 · 2025–26",
+   "approximate": false,
+   "preSirElectors": 1021578,
+   "preSirDate": "27 October 2025",
+   "draftElectors": 918111,
+   "draftDate": "16 December 2025",
+   "finalElectors": 944211,
+   "finalDate": "14 February 2026",
+   "femaleElectors": 500477,
+   "maleElectors": 443595,
+   "otherElectors": 139,
+   "pollingStations": null,
+   "reportedFallPercent": null,
+   "note": null,
+   "sources": [
+    {
+     "name": "ECI release via WebIndia123 — Puducherry final roll",
+     "scope": "Final roll 9,44,211 with gender split; draft and pre-SIR totals",
+     "url": "https://news.webindia123.com/news/Articles/India/20260225/4420915.html"
+    }
+   ]
+  }
+ },
+ "sirRanking": [
+  {
+   "code": "U03",
+   "name": "Dadra & Nagar Haveli and Daman & Diu",
+   "fall": 132000,
+   "fallPercent": 29.6,
+   "approximate": true
+  },
+  {
+   "code": "S02",
+   "name": "Arunachal Pradesh",
+   "fall": 192000,
+   "fallPercent": 21.6,
+   "approximate": true
+  },
+  {
+   "code": "S29",
+   "name": "Telangana",
+   "fall": 6791296,
+   "fallPercent": 20.08,
+   "approximate": false
+  },
+  {
+   "code": "S10",
+   "name": "Karnataka",
+   "fall": 9932303,
+   "fallPercent": 17.92,
+   "approximate": false
+  },
+  {
+   "code": "U01",
+   "name": "Andaman & Nicobar Islands",
+   "fall": 52364,
+   "fallPercent": 16.87,
+   "approximate": false
+  },
+  {
+   "code": "S07",
+   "name": "Haryana",
+   "fall": 3213664,
+   "fallPercent": 15.56,
+   "approximate": false
+  },
+  {
+   "code": "S06",
+   "name": "Gujarat",
+   "fall": 6812711,
+   "fallPercent": 13.4,
+   "approximate": false
+  },
+  {
+   "code": "S24",
+   "name": "Uttar Pradesh",
+   "fall": 20445300,
+   "fallPercent": 13.24,
+   "approximate": false
+  },
+  {
+   "code": "S26",
+   "name": "Chhattisgarh",
+   "fall": 2499823,
+   "fallPercent": 11.77,
+   "approximate": false
+  },
+  {
+   "code": "S22",
+   "name": "Tamil Nadu",
+   "fall": 7407207,
+   "fallPercent": 11.55,
+   "approximate": false
+  },
+  {
+   "code": "S21",
+   "name": "Sikkim",
+   "fall": 53000,
+   "fallPercent": 11.2,
+   "approximate": true
+  },
+  {
+   "code": "U02",
+   "name": "Chandigarh",
+   "fall": 56000,
+   "fallPercent": 10.9,
+   "approximate": true
+  },
+  {
+   "code": "S05",
+   "name": "Goa",
+   "fall": 127468,
+   "fallPercent": 10.76,
+   "approximate": false
+  },
+  {
+   "code": "S28",
+   "name": "Uttarakhand",
+   "fall": 801813,
+   "fallPercent": 10.07,
+   "approximate": false
+  },
+  {
+   "code": "S17",
+   "name": "Nagaland",
+   "fall": 133330,
+   "fallPercent": 9.82,
+   "approximate": false
+  },
+  {
+   "code": "S01",
+   "name": "Andhra Pradesh",
+   "fall": 3817635,
+   "fallPercent": 9.17,
+   "approximate": false
+  },
+  {
+   "code": "S25",
+   "name": "West Bengal",
+   "fall": 6178245,
+   "fallPercent": 8.06,
+   "approximate": false
+  },
+  {
+   "code": "U07",
+   "name": "Puducherry",
+   "fall": 77367,
+   "fallPercent": 7.57,
+   "approximate": false
+  },
+  {
+   "code": "S15",
+   "name": "Meghalaya",
+   "fall": 166000,
+   "fallPercent": 7,
+   "approximate": true
+  },
+  {
+   "code": "S19",
+   "name": "Punjab",
+   "fall": 1360316,
+   "fallPercent": 6.34,
+   "approximate": false
+  },
+  {
+   "code": "S14",
+   "name": "Manipur",
+   "fall": 132000,
+   "fallPercent": 6.3,
+   "approximate": true
+  },
+  {
+   "code": "S04",
+   "name": "Bihar",
+   "fall": 4777487,
+   "fallPercent": 6.05,
+   "approximate": false
+  },
+  {
+   "code": "S12",
+   "name": "Madhya Pradesh",
+   "fall": 3425078,
+   "fallPercent": 5.97,
+   "approximate": false
+  },
+  {
+   "code": "S20",
+   "name": "Rajasthan",
+   "fall": 3136286,
+   "fallPercent": 5.74,
+   "approximate": false
+  },
+  {
+   "code": "S18",
+   "name": "Odisha",
+   "fall": 1800000,
+   "fallPercent": 5.3,
+   "approximate": true
+  },
+  {
+   "code": "S11",
+   "name": "Kerala",
+   "fall": 897211,
+   "fallPercent": 3.22,
+   "approximate": false
+  },
+  {
+   "code": "U06",
+   "name": "Lakshadweep",
+   "fall": 206,
+   "fallPercent": 0.36,
+   "approximate": false
+  }
+ ],
+ "sirLargestAbsoluteFall": {
+  "code": "S24",
+  "name": "Uttar Pradesh",
+  "fall": 20445300,
+  "fallPercent": 13.24,
+  "approximate": false
+ },
+ "sirRetrievedDate": "28 December 2026"
 };

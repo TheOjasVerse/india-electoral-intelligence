@@ -66,6 +66,13 @@ th, td { padding: 7px 9px; border-bottom: 1px solid var(--line); text-align: lef
 th { background: #faf7f1; }
 td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 tbody tr:hover { background: #fdf9f2; }
+.badge {
+  display: inline-block; padding: 2px 10px; border-radius: 999px;
+  background: #e9f4ec; border: 1px solid var(--accent-2); color: var(--accent-2);
+  font-weight: 600; font-size: 0.85rem;
+}
+tbody tr.selected-row { background: #fdf3e3; font-weight: 600; }
+tbody tr.selected-row:hover { background: #fbeed3; }
 .plain-list { padding-left: 18px; }
 .plain-list li { margin: 5px 0; }
 a { color: var(--accent-2); }

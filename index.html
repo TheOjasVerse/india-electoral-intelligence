@@ -51,10 +51,17 @@
   </section>
 
   <section class="panel" aria-labelledby="sirHeading">
-    <h2 id="sirHeading">Telangana — What changed in SIR 2026</h2>
-    <p class="panel-sub">Special Intensive Revision (SIR) final roll, published 22 December 2026 by the Chief Electoral Officer, Telangana. This dataset is separate from the SSR-2025 roll and the 2023 election figures above.</p>
+    <h2 id="sirHeading">What changed in SIR 2026</h2>
+    <p class="panel-sub" id="sirIntro">Special Intensive Revision (SIR) 2025–26 — this panel follows the state selected above. SIR datasets are separate from the SSR rolls and the election figures, and are never mixed with them.</p>
+    <label class="field">
+      <span>State / UT for the SIR panel</span>
+      <select id="sirSelect"></select>
+    </label>
+    <p class="panel-sub"><span class="badge" id="sirStatus"></span> <span id="sirPhase"></span></p>
     <div class="stat-grid" id="sirGrid"></div>
-    <h3>ASDD cases left out of the draft roll</h3>
+    <p class="panel-sub" id="sirNote"></p>
+    <div id="tgSirDetail">
+    <h3>Telangana detail — ASDD cases left out of the draft roll</h3>
     <p class="panel-sub">ASDD = Absent, Shifted, Dead, Duplicate (plus “others”). Draft roll published 17 August 2026.</p>
     <div class="table-scroll">
       <table>
@@ -77,6 +84,17 @@
         <tbody id="topAsddBody"></tbody>
       </table>
     </div>
+    <p class="source-note" id="tgSirSource"></p>
+    </div>
+    <h3>Statewide SIR falls — ranking (final rolls)</h3>
+    <p class="panel-sub" id="rankMeta"></p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>#</th><th>State / UT</th><th class="num">Fall in electors</th><th class="num">Fall %</th></tr></thead>
+        <tbody id="rankBody"></tbody>
+      </table>
+    </div>
+    <p class="source-note" id="rankNote"></p>
     <p class="source-note" id="sirSource"></p>
   </section>
 
