@@ -141,7 +141,7 @@
     var booth = "";
     if (s.code === "S29") {
       booth += "This constituency has " + fmt(ac.pollingStations) + " polling stations (booth count from the CEO Telangana SSR-2025 final roll, 6 Jan 2025 — the dataset used for Telangana in this edition). " +
-        "The full named booth (part) list for every Telangana constituency — 36,353 booths statewide, with part numbers and polling-station area names — is available on the main India Electoral Intelligence dashboard; this static edition carries the constituency-level booth count above. ";
+        "The full named booth (part) list for every Telangana constituency — 36,353 booths statewide, with part numbers and polling-station area names, from the SIR 2026 final roll — is listed in the Polling booths section below. ";
     } else {
       booth += "This constituency has " + fmt(ac.pollingStations) + " polling stations, as reported in the ECI statistical report for " + s.name + " " + s.year + ". ";
     }
@@ -157,7 +157,126 @@
     for (var i = 0; i < trs.length; i++) {
       trs[i].classList.toggle("selected-row", Number(trs[i].getAttribute("data-acno")) === ac.acNo);
     }
+    renderBooths(ac);
   }
+
+  /* Polling booths section — mirrors the main dashboard's Polling booths page.
+     Telangana: the full named booth (part) list per AC (SIR 2026 final roll,
+     from BOOTH_DATA in booths.js). Other states: polling-station count, votes
+     polled total and the official ECI selector link only — no open aggregate
+     booth list exists for them, so no booth names are shown or invented.
+     Electors per booth and votes polled per booth are not published in
+     aggregate form for ANY state (roll-PDF covers / Form 20 sheets only), so
+     those two columns read "Not published per booth". */
+  var B = (typeof BOOTH_DATA !== "undefined") ? BOOTH_DATA : null;
+  var boothPanel = document.getElementById("boothPanel");
+  var boothHeading = document.getElementById("boothHeading");
+  var boothSub = document.getElementById("boothSub");
+  var boothTelangana = document.getElementById("boothTelangana");
+  var boothCards = document.getElementById("boothCards");
+  var boothElectorsNote = document.getElementById("boothElectorsNote");
+  var boothVotesHeading = document.getElementById("boothVotesHeading");
+  var boothVotesSub = document.getElementById("boothVotesSub");
+  var boothVotesGrid = document.getElementById("boothVotesGrid");
+  var boothVotesNote = document.getElementById("boothVotesNote");
+  var boothSearch = document.getElementById("boothSearch");
+  var boothSort = document.getElementById("boothSort");
+  var boothLinks = document.getElementById("boothLinks");
+  var boothMeta = document.getElementById("boothMeta");
+  var boothBody = document.getElementById("boothBody");
+  var boothPagePrev = document.getElementById("boothPagePrev");
+  var boothPageNext = document.getElementById("boothPageNext");
+  var boothPageInfo = document.getElementById("boothPageInfo");
+  var boothOther = document.getElementById("boothOther");
+  var boothOtherGrid = document.getElementById("boothOtherGrid");
+  var boothOtherInfo = document.getElementById("boothOtherInfo");
+  var BOOTH_PAGE_SIZE = 10;
+  var boothPage = 1;
+  var boothList = []; /* [{part, name}] for the selected Telangana AC */
+  var boothAc = null;
+
+  function renderBooths(ac) {
+    var s = current;
+    boothAc = ac;
+    boothPanel.hidden = false;
+    boothHeading.textContent = "Polling booths — AC " + ac.acNo + " · " + ac.name;
+    if (s.code === "S29" && B && B.boothsByAc[ac.acNo]) {
+      var names = B.boothsByAc[ac.acNo];
+      boothTelangana.hidden = false;
+      boothOther.hidden = true;
+      boothSub.textContent = ac.district + " district · " + (ac.category || "GEN") +
+        " · SIR 2026 final roll, 22 December 2026 — booth (part) list for this constituency";
+      var distinct = new Set(names).size;
+      boothCards.innerHTML =
+        statCard(fmt(names.length), "Booths in " + ac.name + " — SIR 2026 final roll, 22 Dec 2026") +
+        statCard(fmt(B.meta.stateAvgElectorsPerBooth), "Avg general electors per booth (state) — derived: " + fmt(B.meta.stateElectors) + " SIR general electors ÷ " + fmt(B.meta.totalBooths) + " booths (excl. service)") +
+        statCard(fmt(distinct), "Distinct part names — booths sharing a part name sit in the same polling-station area") +
+        statCard(B.meta.coverageAcs + " / " + B.meta.coverageAcs + " ACs", "Coverage — " + fmt(B.meta.totalBooths) + " booths listed, retrieved " + B.meta.retrievedDate);
+      boothElectorsNote.textContent =
+        "Electors per booth: ECI / CEO Telangana do not publish a part-wise electors summary. The electors in each booth (male / female / third gender / total) appear only on the cover of that booth's roll PDF, and PDF downloads on the official selector are captcha-gated — so this dashboard lists every booth and links to the official selector instead of inventing counts. The state average above is derived from the SIR headline. Aggregate metadata only — no individual voter records.";
+      boothVotesHeading.textContent = "Booths & votes polled — AC " + ac.acNo + " · " + ac.name;
+      boothVotesSub.textContent = ac.district + " district · booths from the SIR 2026 final roll (22 Dec 2026) · votes polled from the ECI 2023 assembly election for this constituency";
+      boothVotesGrid.innerHTML =
+        statCard(fmt(names.length), "Polling booths (SIR 2026) — listed in the table below") +
+        statCard(fmt(ac.votesPolled), "Votes polled in constituency (2023) — EVM + postal, " + ac.pollPercent.toFixed(2) + "% poll") +
+        statCard(fmt(ac.totalElectors), "Electors (2023 roll) — ECI 2023 AC-wise voters information") +
+        statCard(fmt(ac.notaVotes), "NOTA votes (2023)");
+      boothVotesNote.textContent =
+        "Votes polled in each individual booth are not published in aggregate form. ECI's statistical reports publish votes polled at constituency level only (shown above); booth-wise votes appear solely in the Form 20 booth-wise result sheet for the constituency, issued by the Returning Officer — they are not in any ECI / CEO aggregate table, so no per-booth vote figures are shown or estimated in the booth table below. The same applies to electors per booth (see the note above).";
+      boothLinks.innerHTML =
+        '<a href="' + B.meta.selectorUrl + '" rel="noopener">Official roll selector (ECI)</a> · ' +
+        '<a href="' + B.meta.ceoUrl + '" rel="noopener">CEO Telangana</a>';
+      boothSearch.value = "";
+      boothSort.value = "asc";
+      boothPage = 1;
+      boothList = names.map(function (nm, i) { return { part: i + 1, name: nm }; });
+      renderBoothTable();
+    } else {
+      boothTelangana.hidden = true;
+      boothOther.hidden = false;
+      boothSub.textContent = ac.district + " district · " + s.name + " " + s.year + " — polling-station information for this constituency";
+      boothOtherGrid.innerHTML =
+        statCard(fmt(ac.pollingStations), "Polling stations (booths) — ECI statistical report, " + s.year) +
+        statCard(fmt(ac.votesPolled), "Votes polled — constituency total (" + s.year + ")");
+      boothOtherInfo.innerHTML =
+        "Named booth (part) lists for " + s.name + " are published only through the official ECI roll selector — there is no open aggregate booth list for this state, so no booth names are listed here and none have been invented. " +
+        'Official roll selector for ' + s.name + ': <a href="https://voters.eci.gov.in/download-eroll?stateCode=' + s.code + '" rel="noopener">voters.eci.gov.in — ' + s.name + " roll download</a>. " +
+        "Electors per booth appear only on each booth's roll-PDF cover on that portal (captcha-gated), and votes polled per booth appear only in the Form 20 booth-wise result sheets — neither is published as open aggregate data, so no per-booth figures are shown.";
+    }
+  }
+
+  function renderBoothTable() {
+    var q = boothSearch.value.trim().toLowerCase();
+    var rows = boothList.filter(function (b) {
+      return !q || b.name.toLowerCase().indexOf(q) !== -1 || String(b.part).indexOf(q) !== -1;
+    });
+    if (boothSort.value === "desc") rows = rows.slice().reverse();
+    var totalPages = Math.max(1, Math.ceil(rows.length / BOOTH_PAGE_SIZE));
+    if (boothPage > totalPages) boothPage = totalPages;
+    if (boothPage < 1) boothPage = 1;
+    var start = (boothPage - 1) * BOOTH_PAGE_SIZE;
+    var pageRows = rows.slice(start, start + BOOTH_PAGE_SIZE);
+    boothBody.innerHTML = pageRows.map(function (b) {
+      return "<tr><td>" + b.part + "</td><td>" + b.name + "</td><td>Not published per booth</td><td>Not published per booth</td></tr>";
+    }).join("");
+    var diff = boothList.length - (boothAc ? boothAc.pollingStations : boothList.length);
+    boothMeta.textContent = rows.length === 0
+      ? "No booths match — AC " + boothAc.acNo + " " + boothAc.name + "."
+      : "Showing " + (start + 1) + "–" + (start + pageRows.length) + " of " + rows.length +
+        (rows.length !== boothList.length ? " matching" : "") + " booths in AC " + boothAc.acNo + " " + boothAc.name +
+        " · 10 per page · SSR-2025 had " + fmt(boothAc.pollingStations) + " polling stations here (" +
+        (diff >= 0 ? "+" + diff : "−" + Math.abs(diff)) + " after SIR rationalisation)";
+    boothPageInfo.textContent = "Page " + boothPage + " of " + totalPages;
+    boothPagePrev.disabled = boothPage <= 1;
+    boothPageNext.disabled = boothPage >= totalPages;
+  }
+
+  boothSearch.addEventListener("input", function () { boothPage = 1; renderBoothTable(); });
+  boothSort.addEventListener("change", function () { boothPage = 1; renderBoothTable(); });
+  boothPagePrev.addEventListener("click", function () { if (boothPage > 1) { boothPage--; renderBoothTable(); } });
+  boothPageNext.addEventListener("click", function () {
+    if (boothPage * BOOTH_PAGE_SIZE < boothList.length) { boothPage++; renderBoothTable(); }
+  });
 
   acBody.addEventListener("click", function (ev) {
     var tr = ev.target.closest ? ev.target.closest("tr.ac-row") : null;

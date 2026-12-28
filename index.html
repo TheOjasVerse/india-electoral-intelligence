@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>India Electoral Intelligence</title>
 <meta name="description" content="All-India electoral data dashboard built from official Election Commission of India (ECI) and Chief Electoral Officer publications. Aggregate statistics only.">
-<link rel="stylesheet" href="styles.css?v=20261228c">
+<link rel="stylesheet" href="styles.css?v=20261228d">
 </head>
 <body>
 <header class="site-header">
@@ -64,6 +64,51 @@
       <div class="summary-grid" id="acBoothGrid"></div>
       <p class="panel-sub" id="acBoothInfo"></p>
       <p class="panel-sub" id="acBoothVotesNote"></p>
+    </div>
+  </section>
+
+  <section class="panel" id="boothPanel" aria-labelledby="boothHeading" hidden>
+    <h2 id="boothHeading">Polling booths</h2>
+    <p class="panel-sub" id="boothSub"></p>
+    <div id="boothTelangana" hidden>
+      <div class="stat-grid" id="boothCards"></div>
+      <p class="note-box" id="boothElectorsNote"></p>
+      <h3 id="boothVotesHeading">Booths &amp; votes polled</h3>
+      <p class="panel-sub" id="boothVotesSub"></p>
+      <div class="summary-grid" id="boothVotesGrid"></div>
+      <p class="panel-sub" id="boothVotesNote"></p>
+      <div class="booth-controls">
+        <label class="field">
+          <span>Search part name or part number</span>
+          <input type="search" id="boothSearch" placeholder="e.g. Kodad, 174…">
+        </label>
+        <label class="field">
+          <span>Sort booths</span>
+          <select id="boothSort">
+            <option value="asc">Part number ↑</option>
+            <option value="desc">Part number ↓</option>
+          </select>
+        </label>
+      </div>
+      <p class="panel-sub" id="boothLinks"></p>
+      <p class="panel-sub" id="boothMeta"></p>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Part / Booth No.</th><th>Part / Area Name</th><th>Electors in Booth</th><th>Votes Polled in Booth</th></tr>
+          </thead>
+          <tbody id="boothBody"></tbody>
+        </table>
+      </div>
+      <div class="pager">
+        <button type="button" id="boothPagePrev">← Previous</button>
+        <span id="boothPageInfo">Page 1 of 1</span>
+        <button type="button" id="boothPageNext">Next →</button>
+      </div>
+    </div>
+    <div id="boothOther" hidden>
+      <div class="summary-grid" id="boothOtherGrid"></div>
+      <p class="panel-sub" id="boothOtherInfo"></p>
     </div>
   </section>
 
@@ -134,7 +179,8 @@
   </div>
 </footer>
 
-<script src="data.js?v=20261228c"></script>
-<script src="app.js?v=20261228c"></script>
+<script src="data.js?v=20261228d"></script>
+<script src="booths.js?v=20261228d"></script>
+<script src="app.js?v=20261228d"></script>
 </body>
 </html>
