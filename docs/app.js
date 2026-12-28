@@ -165,7 +165,17 @@
       statCard(ac.pollPercent.toFixed(2) + "%", "Poll %") +
       statCard(fmt(ac.notaVotes), "NOTA votes") +
       statCard(fmt(ac.pollingStations), "Polling stations") +
-      statCard(ac.winnerParty || "—", "Winning party");
+      statCard(ac.winnerParty || "—", "Winning party") +
+      /* Winner & runner-up (ECI Detailed Results for this election) */
+      statCard(ac.winnerName || "—", "Winner" + (ac.winnerParty ? " — " + ac.winnerParty : "")) +
+      statCard(ac.unopposed ? "Unopposed" : fmt(ac.winnerVotes), "Winner's votes") +
+      statCard(ac.runnerUpName || "—", "Runner-up" + (ac.runnerUpParty ? " — " + ac.runnerUpParty : "")) +
+      statCard(ac.unopposed ? "—" : fmt(ac.runnerUpVotes), "Runner-up's votes") +
+      statCard(
+        ac.unopposed || ac.margin == null
+          ? "Unopposed"
+          : fmt(ac.margin) + " (" + (ac.votesPolled ? (ac.margin / ac.votesPolled * 100).toFixed(2) : "0.00") + "%)",
+        "Victory margin");
     /* Polling booths & votes polled by booth */
     acBoothGrid.innerHTML =
       statCard(fmt(ac.pollingStations), s.code === "S29" ? "Polling stations (booths) — SSR-2025 count" : "Polling stations (booths)") +
