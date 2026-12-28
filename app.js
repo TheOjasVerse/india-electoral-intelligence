@@ -38,8 +38,17 @@
   var acDetailHeading = document.getElementById("acDetailHeading");
   var acDetailGrid = document.getElementById("acDetailGrid");
   var acBoothInfo = document.getElementById("acBoothInfo");
+  var acBoothGrid = document.getElementById("acBoothGrid");
+  var acBoothVotesNote = document.getElementById("acBoothVotesNote");
+  var acPagePrev = document.getElementById("acPagePrev");
+  var acPageNext = document.getElementById("acPageNext");
+  var acPageInfo = document.getElementById("acPageInfo");
   var current = null;
   var selectedAcNo = null;
+  /* Constituency table pagination: 10 rows per page. */
+  var PAGE_SIZE = 10;
+  var acPage = 1;
+  var acFiltered = [];
 
   function renderState() {
     var s = D.states.find(function (x) { return x.code === select.value; });
@@ -65,6 +74,7 @@
 
     acPanel.hidden = false;
     searchEl.value = "";
+    acPage = 1; /* New state starts on page 1. */
     /* Populate the constituency selector with the full state list. */
     acSelect.innerHTML = s.constituencies.map(function (ac) {
       return '<option value="' + ac.acNo + '">' + ac.acNo + ". " + ac.name + " (" + ac.district + ")</option>";
@@ -78,17 +88,30 @@
   function renderAcs(query) {
     var s = current;
     var q = query.trim().toLowerCase();
-    var rows = s.constituencies.filter(function (ac) {
+    /* Search filters the FULL constituency list first; pagination then
+       applies to the filtered results. */
+    acFiltered = s.constituencies.filter(function (ac) {
       return !q || ac.name.toLowerCase().indexOf(q) !== -1 || ac.district.toLowerCase().indexOf(q) !== -1;
     });
+    var totalPages = Math.max(1, Math.ceil(acFiltered.length / PAGE_SIZE));
+    if (acPage > totalPages) acPage = totalPages;
+    if (acPage < 1) acPage = 1;
+    var start = (acPage - 1) * PAGE_SIZE;
+    var rows = acFiltered.slice(start, start + PAGE_SIZE);
     acBody.innerHTML = rows.map(function (ac) {
       return '<tr class="ac-row' + (ac.acNo === selectedAcNo ? " selected-row" : "") + '" data-acno="' + ac.acNo + '"><td>' + ac.acNo + "</td><td>" + ac.name + "</td><td>" + ac.district + "</td><td>" + ac.category +
         '</td><td class="num">' + fmt(ac.totalElectors) + '</td><td class="num">' + fmt(ac.votesPolled) +
         '</td><td class="num">' + ac.pollPercent.toFixed(2) + '</td><td class="num">' + fmt(ac.notaVotes) +
         '</td><td class="num">' + fmt(ac.pollingStations) + "</td><td>" + (ac.winnerParty || "—") + "</td></tr>";
     }).join("");
-    acMeta.textContent = "Showing " + rows.length + " of " + s.constituencies.length + " constituencies — " +
-      s.name + " " + s.year + ".";
+    acMeta.textContent = acFiltered.length === 0
+      ? "No constituencies match — " + s.name + " " + s.year + "."
+      : "Showing " + (start + 1) + "–" + (start + rows.length) + " of " + acFiltered.length +
+        (acFiltered.length !== s.constituencies.length ? " matching" : "") + " constituencies — " +
+        s.name + " " + s.year + ".";
+    acPageInfo.textContent = "Page " + acPage + " of " + totalPages;
+    acPagePrev.disabled = acPage <= 1;
+    acPageNext.disabled = acPage >= totalPages;
     acSource.innerHTML = "Source: ECI statistical report, " + s.name + " Legislative Assembly Election " + s.year +
       ". Electors, votes polled, poll %, NOTA and winning party are from that election's official report." +
       (s.code === "S29" ? " Telangana polling-station counts are from the CEO Telangana SSR-2025 final roll (6 Jan 2025) — a separate dataset, labelled as such." : "") +
@@ -111,10 +134,14 @@
       statCard(fmt(ac.notaVotes), "NOTA votes") +
       statCard(fmt(ac.pollingStations), "Polling stations") +
       statCard(ac.winnerParty || "—", "Winning party");
+    /* Polling booths & votes polled by booth */
+    acBoothGrid.innerHTML =
+      statCard(fmt(ac.pollingStations), s.code === "S29" ? "Polling stations (booths) — SSR-2025 count" : "Polling stations (booths)") +
+      statCard(fmt(ac.votesPolled), "Votes polled — constituency total (" + s.year + ")");
     var booth = "";
     if (s.code === "S29") {
       booth += "This constituency has " + fmt(ac.pollingStations) + " polling stations (booth count from the CEO Telangana SSR-2025 final roll, 6 Jan 2025 — the dataset used for Telangana in this edition). " +
-        "The full booth (part) list for every Telangana constituency — 36,353 booths with part numbers and polling-station area names — is available on the main India Electoral Intelligence dashboard; this static edition carries the constituency-level booth count. ";
+        "The full named booth (part) list for every Telangana constituency — 36,353 booths statewide, with part numbers and polling-station area names — is available on the main India Electoral Intelligence dashboard; this static edition carries the constituency-level booth count above. ";
     } else {
       booth += "This constituency has " + fmt(ac.pollingStations) + " polling stations, as reported in the ECI statistical report for " + s.name + " " + s.year + ". ";
     }
@@ -122,6 +149,9 @@
       'Official roll selector for ' + s.name + ': <a href="https://voters.eci.gov.in/download-eroll?stateCode=' + s.code + '" rel="noopener">voters.eci.gov.in — ' + s.name + " roll download</a>. " +
       "No individual voter information is included in this dashboard.";
     acBoothInfo.innerHTML = booth;
+    acBoothVotesNote.textContent =
+      "Votes polled by individual booth: booth-wise votes polled are recorded in the Form 20 polling-station-level result sheets, which CEO/ECI offices publish only as per-constituency PDF documents — not as bulk open data. They therefore cannot be listed here without inventing figures. The official figure available in open data is the constituency total shown above: " +
+      fmt(ac.votesPolled) + " votes polled in " + ac.name + " (" + s.name + " " + s.year + ").";
     /* Keep the table highlight in step. */
     var trs = acBody.querySelectorAll("tr.ac-row");
     for (var i = 0; i < trs.length; i++) {
@@ -141,8 +171,18 @@
     if (ac) renderAcDetail(ac);
   });
 
+  acPagePrev.addEventListener("click", function () {
+    if (acPage > 1) { acPage--; renderAcs(searchEl.value); }
+  });
+  acPageNext.addEventListener("click", function () {
+    var totalPages = Math.max(1, Math.ceil(acFiltered.length / PAGE_SIZE));
+    if (acPage < totalPages) { acPage++; renderAcs(searchEl.value); }
+  });
+
   select.addEventListener("change", renderState);
-  searchEl.addEventListener("input", function () { if (current && current.constituencies) renderAcs(searchEl.value); });
+  searchEl.addEventListener("input", function () {
+    if (current && current.constituencies) { acPage = 1; renderAcs(searchEl.value); }
+  });
   renderState();
 
   /* State-aware SIR 2025-26 panel (data: getsirdata records, retrieved 28 December 2026) */

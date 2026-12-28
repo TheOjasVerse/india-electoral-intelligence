@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>India Electoral Intelligence</title>
 <meta name="description" content="All-India electoral data dashboard built from official Election Commission of India (ECI) and Chief Electoral Officer publications. Aggregate statistics only.">
-<link rel="stylesheet" href="styles.css?v=20261228b">
+<link rel="stylesheet" href="styles.css?v=20261228c">
 </head>
 <body>
 <header class="site-header">
@@ -20,7 +20,7 @@
 <main class="wrap">
   <section class="panel" aria-labelledby="statesHeading">
     <h2 id="statesHeading">States &amp; UTs with legislative assemblies (31)</h2>
-    <p class="panel-sub">Select a state to see its summary and its full constituency table — constituency-level detail is included for <strong>all 31 states/UTs with assemblies (4,122 constituencies)</strong>. Click any constituency row (or use the constituency selector under the table) to see its detail and polling-booth information.</p>
+    <p class="panel-sub">Select a state to see its summary and its full constituency table — constituency-level detail is included for <strong>all 31 states/UTs with assemblies (4,122 constituencies)</strong>. The constituency table shows 10 constituencies per page (use Previous / Next, or search to filter). Click any constituency row (or use the constituency selector under the table) to see its detail and polling-booth information.</p>
     <label class="field">
       <span>State / UT</span>
       <select id="stateSelect"></select>
@@ -47,6 +47,11 @@
         <tbody id="acBody"></tbody>
       </table>
     </div>
+    <div class="pager">
+      <button type="button" id="acPagePrev">← Previous</button>
+      <span id="acPageInfo">Page 1 of 1</span>
+      <button type="button" id="acPageNext">Next →</button>
+    </div>
     <p class="source-note" id="acSource"></p>
     <div id="acDetail">
       <h3 id="acDetailHeading">Constituency detail</h3>
@@ -55,8 +60,10 @@
         <select id="acSelect"></select>
       </label>
       <div class="summary-grid" id="acDetailGrid"></div>
-      <h4>Polling booths</h4>
+      <h4>Polling booths &amp; votes polled by booth</h4>
+      <div class="summary-grid" id="acBoothGrid"></div>
       <p class="panel-sub" id="acBoothInfo"></p>
+      <p class="panel-sub" id="acBoothVotesNote"></p>
     </div>
   </section>
 
@@ -127,7 +134,7 @@
   </div>
 </footer>
 
-<script src="data.js?v=20261228b"></script>
-<script src="app.js?v=20261228b"></script>
+<script src="data.js?v=20261228c"></script>
+<script src="app.js?v=20261228c"></script>
 </body>
 </html>
