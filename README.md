@@ -1,6 +1,16 @@
 # India Electoral Intelligence
 
-**Live site:** https://rakesh8971.github.io/india-electoral-intelligence/
+**Live site:** https://ojasversex.github.io/india-electoral-intelligence/
+
+## About the developer
+
+**India Electoral Intelligence is designed, built and maintained by Sai Rakesh** — an independent developer with a deep interest in Indian public data, electoral transparency and data-driven civic tools.
+
+Frustrated by how hard it is to find clean, comparable election numbers — scattered across hundreds of ECI and CEO PDFs, one state and one election at a time — Sai Rakesh built this dashboard to bring India's official electoral record together in one place: every state, every constituency, every polling booth, with each figure traced back to its official publication and labelled by dataset and year, never mixed.
+
+The project is a labour of accuracy over noise: official sources only, totals reconciled constituency-by-constituency, gaps stated plainly instead of filled in, and the data re-checked daily so the dashboard moves when the Election Commission publishes — not when rumours do.
+
+## About the project
 
 An all-India electoral data dashboard built entirely from official Election Commission of India (ECI) and Chief Electoral Officer publications — every figure labelled by state, dataset and election year, never mixed.
 
@@ -53,4 +63,4 @@ This repo holds a standalone, dependency-free static version of the dashboard (p
 
 ---
 
-© 2026 Rakesh. All rights reserved. This repository is public for viewing and evaluation; please contact the author before reusing, redistributing or building on the code or the compiled dataset. Electoral figures remain the property of their official sources (ECI / CEO publications), cited in the app.
+© 2026 Sai Rakesh. All rights reserved. This repository is public for viewing and evaluation; please contact the author before reusing, redistributing or building on the code or the compiled dataset. Electoral figures remain the property of their official sources (ECI / CEO publications), cited in the app.
