@@ -2,7 +2,7 @@
    Refresh policy: network first for the page and data files, so a new
    GitHub Pages deployment is picked up on the next online launch.
    The latest successfully loaded copy is kept as the offline fallback. */
-const CACHE_NAME = "india-electoral-intelligence-v20261228e";
+const CACHE_NAME = "india-electoral-intelligence-v20261228f";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -10,6 +10,7 @@ const CORE_ASSETS = [
   "./data.js",
   "./booths.js",
   "./app.js",
+  "./analytics.js",
   "./pwa.js",
   "./manifest.webmanifest",
   "./icon-192.png",

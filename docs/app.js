@@ -3,6 +3,9 @@
   "use strict";
   var D = ELECTION_DATA;
   var fmt = function (n) { return n == null ? "—" : n.toLocaleString("en-IN"); };
+  var track = function (eventName, params) {
+    if (typeof window.ieiTrack === "function") window.ieiTrack(eventName, params || {});
+  };
   var crore = function (n) { return (n / 1e7).toFixed(2) + " crore"; };
 
   function statCard(value, label) {
@@ -83,6 +86,7 @@
     acSelect.value = String(selectedAcNo);
     renderAcs("");
     renderAcDetail(s.constituencies[0]);
+    track("state_selected", { state_code: s.code, state_name: s.name, election_year: s.year });
   }
 
   function renderAcs(query) {
@@ -124,6 +128,10 @@
   function renderAcDetail(ac) {
     var s = current;
     selectedAcNo = ac.acNo;
+    track("constituency_selected", {
+      state_code: s.code, state_name: s.name, election_year: s.year,
+      constituency_name: ac.name, ac_no: ac.acNo, district: ac.district
+    });
     acDetailHeading.textContent = ac.name + " — AC " + ac.acNo + ", " + s.name + " (" + s.year + ")";
     acDetailGrid.innerHTML =
       statCard(ac.district, "District") +
@@ -271,7 +279,19 @@
     boothPageNext.disabled = boothPage >= totalPages;
   }
 
-  boothSearch.addEventListener("input", function () { boothPage = 1; renderBoothTable(); });
+  var boothSearchTimer = null;
+  boothSearch.addEventListener("input", function () {
+    boothPage = 1; renderBoothTable();
+    if (boothSearchTimer) window.clearTimeout(boothSearchTimer);
+    var term = boothSearch.value.trim();
+    if (term.length < 2 || !boothAc || !current) return;
+    boothSearchTimer = window.setTimeout(function () {
+      track("booth_search", {
+        state_code: current.code, state_name: current.name,
+        constituency_name: boothAc.name, ac_no: boothAc.acNo, search_term: term
+      });
+    }, 800);
+  });
   boothSort.addEventListener("change", function () { boothPage = 1; renderBoothTable(); });
   boothPagePrev.addEventListener("click", function () { if (boothPage > 1) { boothPage--; renderBoothTable(); } });
   boothPageNext.addEventListener("click", function () {
@@ -299,8 +319,18 @@
   });
 
   select.addEventListener("change", renderState);
+  var acSearchTimer = null;
   searchEl.addEventListener("input", function () {
     if (current && current.constituencies) { acPage = 1; renderAcs(searchEl.value); }
+    if (acSearchTimer) window.clearTimeout(acSearchTimer);
+    var term = searchEl.value.trim();
+    if (term.length < 2 || !current) return;
+    acSearchTimer = window.setTimeout(function () {
+      track("constituency_search", {
+        state_code: current.code, state_name: current.name, election_year: current.year,
+        search_term: term, result_count: acFiltered.length
+      });
+    }, 800);
   });
   renderState();
 
@@ -328,6 +358,7 @@
 
   function renderSir() {
     var r = D.sirByState[sirSelect.value];
+    track("sir_state_selected", { state_code: r.code, state_name: r.name, sir_status: r.status });
     document.getElementById("sirHeading").textContent = r.name + " — What changed in SIR 2026";
     document.getElementById("sirStatus").textContent = STATUS_LABELS[r.status] || r.status;
     document.getElementById("sirPhase").textContent = r.phase ? "(" + r.phase + ")" : "";

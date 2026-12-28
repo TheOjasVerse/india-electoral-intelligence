@@ -6,12 +6,16 @@
   var deferredPrompt = null;
   var isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
   var isIos = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+  var track = function (eventName, params) {
+    if (typeof window.ieiTrack === "function") window.ieiTrack(eventName, params || {});
+  };
 
   if (installButton && !isStandalone) {
     if (isIos) {
       installButton.hidden = false;
       installButton.textContent = "Install app";
       installButton.addEventListener("click", function () {
+        track("pwa_install_clicked", { platform: "ios" });
         window.alert("To install India Electoral Intelligence: tap Share in Safari, then tap “Add to Home Screen”.");
       });
     } else {
@@ -19,8 +23,10 @@
         event.preventDefault();
         deferredPrompt = event;
         installButton.hidden = false;
+        track("pwa_install_prompt_available", { platform: "chromium" });
       });
       installButton.addEventListener("click", function () {
+        track("pwa_install_clicked", { platform: "chromium" });
         if (!deferredPrompt) return;
         deferredPrompt.prompt();
         deferredPrompt.userChoice.finally(function () {
@@ -31,6 +37,7 @@
       window.addEventListener("appinstalled", function () {
         deferredPrompt = null;
         installButton.hidden = true;
+        track("pwa_installed", { platform: "chromium" });
       });
     }
   }
