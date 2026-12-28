@@ -5,13 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>India Electoral Intelligence</title>
 <meta name="description" content="All-India electoral data dashboard built from official Election Commission of India (ECI) and Chief Electoral Officer publications. Aggregate statistics only.">
-<link rel="stylesheet" href="styles.css?v=20261228d">
+<meta name="theme-color" content="#b3541e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Electoral India">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css?v=20261228e">
 </head>
 <body>
 <header class="site-header">
   <div class="wrap">
     <h1>🗳️ India Electoral Intelligence</h1>
     <p class="tagline">Official ECI &amp; CEO electoral data for every Indian state assembly — every figure labelled by state, dataset and election year, never mixed.</p>
+    <button type="button" id="installApp" class="install-button" hidden>Install app</button>
     <div class="stat-grid" id="totalsGrid" aria-label="All-India totals"></div>
     <p class="source-note">Source: ECI statistical reports — sum of each state's latest assembly election, 2022–2026. Snapshot retrieved 26 December 2026. Aggregate statistics only — no individual voter records.</p>
   </div>
@@ -179,8 +188,9 @@
   </div>
 </footer>
 
-<script src="data.js?v=20261228d"></script>
-<script src="booths.js?v=20261228d"></script>
-<script src="app.js?v=20261228d"></script>
+<script src="data.js?v=20261228e"></script>
+<script src="booths.js?v=20261228e"></script>
+<script src="app.js?v=20261228e"></script>
+<script src="pwa.js?v=20261228e"></script>
 </body>
 </html>

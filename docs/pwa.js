@@ -1,0 +1,63 @@
+/* PWA registration, update checks and install help. */
+(function () {
+  "use strict";
+
+  var installButton = document.getElementById("installApp");
+  var deferredPrompt = null;
+  var isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
+  var isIos = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+
+  if (installButton && !isStandalone) {
+    if (isIos) {
+      installButton.hidden = false;
+      installButton.textContent = "Install app";
+      installButton.addEventListener("click", function () {
+        window.alert("To install India Electoral Intelligence: tap Share in Safari, then tap “Add to Home Screen”.");
+      });
+    } else {
+      window.addEventListener("beforeinstallprompt", function (event) {
+        event.preventDefault();
+        deferredPrompt = event;
+        installButton.hidden = false;
+      });
+      installButton.addEventListener("click", function () {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.finally(function () {
+          deferredPrompt = null;
+          installButton.hidden = true;
+        });
+      });
+      window.addEventListener("appinstalled", function () {
+        deferredPrompt = null;
+        installButton.hidden = true;
+      });
+    }
+  }
+
+  if (!("serviceWorker" in navigator)) return;
+
+  var refreshing = false;
+  navigator.serviceWorker.addEventListener("controllerchange", function () {
+    if (refreshing) return;
+    refreshing = true;
+    window.location.reload();
+  });
+
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" })
+      .then(function (registration) {
+        function checkForUpdate() {
+          if (navigator.onLine) registration.update();
+        }
+        checkForUpdate();
+        window.setInterval(checkForUpdate, 60 * 60 * 1000);
+        document.addEventListener("visibilitychange", function () {
+          if (document.visibilityState === "visible") checkForUpdate();
+        });
+      })
+      .catch(function () {
+        /* The website still works normally if service workers are unavailable. */
+      });
+  });
+}());
