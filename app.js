@@ -34,14 +34,17 @@
   var acMeta = document.getElementById("acMeta");
   var acSource = document.getElementById("acSource");
   var searchEl = document.getElementById("acSearch");
+  var acSelect = document.getElementById("acSelect");
+  var acDetailHeading = document.getElementById("acDetailHeading");
+  var acDetailGrid = document.getElementById("acDetailGrid");
+  var acBoothInfo = document.getElementById("acBoothInfo");
   var current = null;
+  var selectedAcNo = null;
 
   function renderState() {
     var s = D.states.find(function (x) { return x.code === select.value; });
     current = s;
-    var detail = s.constituencies
-      ? "Constituency-level detail for all " + s.acCount + " constituencies is included below."
-      : "Constituency-level detail is not bundled for this state in the static edition — see the official ECI report link.";
+    var detail = "Constituency-level detail for all " + s.acCount + " constituencies is included below — click a constituency row for its detail and polling-booth information.";
     summaryEl.innerHTML =
       "<h3>" + s.name + " — Legislative Assembly Election " + s.year + "</h3>" +
       '<div class="summary-grid">' +
@@ -60,13 +63,16 @@
       (s.coverageNote ? " " + s.coverageNote : "") +
       (s.pollingStationsNote ? " " + s.pollingStationsNote : "") + "</p>";
 
-    if (s.constituencies) {
-      acPanel.hidden = false;
-      searchEl.value = "";
-      renderAcs("");
-    } else {
-      acPanel.hidden = true;
-    }
+    acPanel.hidden = false;
+    searchEl.value = "";
+    /* Populate the constituency selector with the full state list. */
+    acSelect.innerHTML = s.constituencies.map(function (ac) {
+      return '<option value="' + ac.acNo + '">' + ac.acNo + ". " + ac.name + " (" + ac.district + ")</option>";
+    }).join("");
+    selectedAcNo = s.constituencies[0].acNo;
+    acSelect.value = String(selectedAcNo);
+    renderAcs("");
+    renderAcDetail(s.constituencies[0]);
   }
 
   function renderAcs(query) {
@@ -76,7 +82,7 @@
       return !q || ac.name.toLowerCase().indexOf(q) !== -1 || ac.district.toLowerCase().indexOf(q) !== -1;
     });
     acBody.innerHTML = rows.map(function (ac) {
-      return "<tr><td>" + ac.acNo + "</td><td>" + ac.name + "</td><td>" + ac.district + "</td><td>" + ac.category +
+      return '<tr class="ac-row' + (ac.acNo === selectedAcNo ? " selected-row" : "") + '" data-acno="' + ac.acNo + '"><td>' + ac.acNo + "</td><td>" + ac.name + "</td><td>" + ac.district + "</td><td>" + ac.category +
         '</td><td class="num">' + fmt(ac.totalElectors) + '</td><td class="num">' + fmt(ac.votesPolled) +
         '</td><td class="num">' + ac.pollPercent.toFixed(2) + '</td><td class="num">' + fmt(ac.notaVotes) +
         '</td><td class="num">' + fmt(ac.pollingStations) + "</td><td>" + (ac.winnerParty || "—") + "</td></tr>";
@@ -89,6 +95,51 @@
       ' Booth (part) lists and per-booth rolls are not published in aggregate form; use the official ECI roll selector for this state: <a href="https://voters.eci.gov.in/download-eroll?stateCode=' +
       s.code + '" rel="noopener">voters.eci.gov.in — ' + s.name + " roll download</a>.";
   }
+
+  /* Constituency detail panel: district, category, electors, turnout, NOTA,
+     polling stations, winning party, plus the polling-booth block. */
+  function renderAcDetail(ac) {
+    var s = current;
+    selectedAcNo = ac.acNo;
+    acDetailHeading.textContent = ac.name + " — AC " + ac.acNo + ", " + s.name + " (" + s.year + ")";
+    acDetailGrid.innerHTML =
+      statCard(ac.district, "District") +
+      statCard(ac.category || "—", "Category") +
+      statCard(fmt(ac.totalElectors), "Electors") +
+      statCard(fmt(ac.votesPolled), "Votes polled") +
+      statCard(ac.pollPercent.toFixed(2) + "%", "Poll %") +
+      statCard(fmt(ac.notaVotes), "NOTA votes") +
+      statCard(fmt(ac.pollingStations), "Polling stations") +
+      statCard(ac.winnerParty || "—", "Winning party");
+    var booth = "";
+    if (s.code === "S29") {
+      booth += "This constituency has " + fmt(ac.pollingStations) + " polling stations (booth count from the CEO Telangana SSR-2025 final roll, 6 Jan 2025 — the dataset used for Telangana in this edition). " +
+        "The full booth (part) list for every Telangana constituency — 36,353 booths with part numbers and polling-station area names — is available on the main India Electoral Intelligence dashboard; this static edition carries the constituency-level booth count. ";
+    } else {
+      booth += "This constituency has " + fmt(ac.pollingStations) + " polling stations, as reported in the ECI statistical report for " + s.name + " " + s.year + ". ";
+    }
+    booth += "Booth-wise elector counts and the voter list for an individual booth are not published as open aggregate data: they exist only inside the official electoral roll PDF for that booth (part) on the ECI Voters' Service Portal — select the state, district, constituency and part/booth there; the portal is captcha-gated. " +
+      'Official roll selector for ' + s.name + ': <a href="https://voters.eci.gov.in/download-eroll?stateCode=' + s.code + '" rel="noopener">voters.eci.gov.in — ' + s.name + " roll download</a>. " +
+      "No individual voter information is included in this dashboard.";
+    acBoothInfo.innerHTML = booth;
+    /* Keep the table highlight in step. */
+    var trs = acBody.querySelectorAll("tr.ac-row");
+    for (var i = 0; i < trs.length; i++) {
+      trs[i].classList.toggle("selected-row", Number(trs[i].getAttribute("data-acno")) === ac.acNo);
+    }
+  }
+
+  acBody.addEventListener("click", function (ev) {
+    var tr = ev.target.closest ? ev.target.closest("tr.ac-row") : null;
+    if (!tr || !current) return;
+    var ac = current.constituencies.find(function (x) { return x.acNo === Number(tr.getAttribute("data-acno")); });
+    if (ac) { acSelect.value = String(ac.acNo); renderAcDetail(ac); }
+  });
+  acSelect.addEventListener("change", function () {
+    if (!current) return;
+    var ac = current.constituencies.find(function (x) { return x.acNo === Number(acSelect.value); });
+    if (ac) renderAcDetail(ac);
+  });
 
   select.addEventListener("change", renderState);
   searchEl.addEventListener("input", function () { if (current && current.constituencies) renderAcs(searchEl.value); });

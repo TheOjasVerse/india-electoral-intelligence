@@ -71,6 +71,8 @@ tbody tr:hover { background: #fdf9f2; }
   background: #e9f4ec; border: 1px solid var(--accent-2); color: var(--accent-2);
   font-weight: 600; font-size: 0.85rem;
 }
+tbody tr.ac-row { cursor: pointer; }
+.panel h4 { margin: 18px 0 6px; }
 tbody tr.selected-row { background: #fdf3e3; font-weight: 600; }
 tbody tr.selected-row:hover { background: #fbeed3; }
 .plain-list { padding-left: 18px; }
