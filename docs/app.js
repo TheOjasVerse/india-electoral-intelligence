@@ -8,6 +8,79 @@
   };
   var crore = function (n) { return (n / 1e7).toFixed(2) + " crore"; };
 
+  /* IEI_HELPERS_START — pure helpers for global search (point 1), share
+     deep links (point 2) and per-card source lines (point 9). They depend
+     only on D (ELECTION_DATA) so they can be unit-tested in Node. */
+  function stateSourceLine(s) {
+    if (!s) return "";
+    var line = "Source: ECI \u2014 " + s.name + " Legislative Assembly Election " + s.year + " Statistical Report";
+    if (D.meta && D.meta.retrievedDate) line += " \u2022 Last updated: Snapshot retrieved " + D.meta.retrievedDate;
+    return line;
+  }
+  function globalSearch(query, limit) {
+    var q = (query || "").trim().toLowerCase();
+    if (q.length < 2) return [];
+    var max = limit || 10;
+    var nameHits = [], otherHits = [];
+    D.states.forEach(function (s) {
+      s.constituencies.forEach(function (ac) {
+        var name = (ac.name || "").toLowerCase();
+        var fields = [ac.district, ac.winnerName, ac.winnerParty, ac.runnerUpName, ac.runnerUpParty];
+        var other = fields.some(function (f) { return f && f.toLowerCase().indexOf(q) !== -1; });
+        if (name.indexOf(q) !== -1) nameHits.push({ state: s, ac: ac });
+        else if (other) otherHits.push({ state: s, ac: ac });
+      });
+    });
+    nameHits.sort(function (a, b) {
+      var an = a.ac.name.toLowerCase(), bn = b.ac.name.toLowerCase();
+      var as = an.indexOf(q) === 0 ? 0 : 1, bs = bn.indexOf(q) === 0 ? 0 : 1;
+      return as - bs || an.localeCompare(bn);
+    });
+    return nameHits.concat(otherHits).slice(0, max);
+  }
+  function deepLinkFor(state, ac) {
+    return "?state=" + encodeURIComponent(state.code) + "&ac=" + encodeURIComponent(String(ac.acNo));
+  }
+  function parseDeepLink(search) {
+    var params;
+    try { params = new URLSearchParams(search || ""); } catch (e) { return null; }
+    var st = params.get("state"), acq = params.get("ac");
+    if (!st || !acq) return null;
+    var state = null;
+    D.states.forEach(function (x) {
+      if (x.code.toLowerCase() === st.toLowerCase() || x.name.toLowerCase() === st.toLowerCase()) state = x;
+    });
+    if (!state) return null;
+    var ac = null;
+    state.constituencies.forEach(function (x) {
+      if (String(x.acNo) === String(acq) || x.name.toLowerCase() === acq.toLowerCase()) ac = x;
+    });
+    if (!ac) return null;
+    return { stateCode: state.code, acNo: ac.acNo };
+  }
+  /* IEI_HELPERS_END */
+
+  /* Jump straight to one constituency: set the state selector, render the
+     state, select the constituency, render its detail and scroll to it.
+     Used by both the global search results and deep links (points 1 & 2). */
+  function openConstituency(stateCode, acNo) {
+    var s = D.states.find(function (x) { return x.code === stateCode; });
+    if (!s) return false;
+    var ac = s.constituencies.find(function (x) { return x.acNo === Number(acNo); });
+    if (!ac) return false;
+    select.value = s.code;
+    renderState();
+    if (typeof sirSelect !== "undefined" && sirSelect && D.sirByState[s.code]) {
+      sirSelect.value = s.code;
+      renderSir();
+    }
+    acSelect.value = String(ac.acNo);
+    renderAcDetail(ac);
+    var detailEl = document.getElementById("acDetail");
+    if (detailEl && detailEl.scrollIntoView) detailEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    return true;
+  }
+
   function statCard(value, label) {
     return '<div class="stat"><span class="value">' + value + '</span><span class="label">' + label + "</span></div>";
   }
@@ -123,6 +196,7 @@
       '<p class="source-note">Source: ECI statistical report, ' + s.name + " " + s.year +
       (s.pollDateRange ? " (poll: " + s.pollDateRange + ")" : "") +
       ' — <a href="' + s.indexUrl + '" rel="noopener">official report index</a>.' +
+      (D.meta && D.meta.retrievedDate ? " Last updated: Snapshot retrieved " + D.meta.retrievedDate + "." : "") +
       (s.coverageNote ? " " + s.coverageNote : "") +
       (s.pollingStationsNote ? " " + s.pollingStationsNote : "") + "</p>";
 
@@ -210,6 +284,14 @@
           ? "Unopposed"
           : fmt(ac.margin) + " (" + (ac.votesPolled ? (ac.margin / ac.votesPolled * 100).toFixed(2) : "0.00") + "%)",
         "Victory margin");
+    /* Point 9: prominent source line on the constituency detail card. */
+    var acDetailSource = document.getElementById("acDetailSource");
+    if (acDetailSource) {
+      acDetailSource.innerHTML = stateSourceLine(s) +
+        ' \u2014 <a href="' + s.indexUrl + '" rel="noopener">official report index</a>. Winner &amp; runner-up from the same report\u2019s Detailed Results.';
+    }
+    /* Point 2: share button + deep link for this constituency. */
+    setupShare(s, ac);
     /* Polling booths & votes polled by booth */
     acBoothGrid.innerHTML =
       statCard(fmt(ac.pollingStations), s.code === "S29" ? "Polling stations (booths) — SSR-2025 count" : "Polling stations (booths)") +
@@ -235,6 +317,55 @@
     }
     renderBooths(ac);
   }
+
+  /* Point 2: share controls in the constituency detail card. The shared
+     URL is a deep link (?state=<code>&ac=<acNo>) that opens this exact
+     constituency on load (see applyDeepLink at the end of this file). */
+  var shareState = null, shareAc = null;
+  var shareNativeBtn = document.getElementById("shareNative");
+  var shareWhatsAppEl = document.getElementById("shareWhatsApp");
+  var shareCopyBtn = document.getElementById("shareCopy");
+  var shareFeedbackEl = document.getElementById("shareFeedback");
+  function shareUrlFor(s, ac) {
+    return window.location.origin + window.location.pathname + deepLinkFor(s, ac);
+  }
+  function shareTextFor(s, ac, url) {
+    return ac.name + " (" + s.name + ") \u2014 Electors, Turnout, Winner & Runner-up on India Electoral Intelligence: " + url;
+  }
+  function setupShare(s, ac) {
+    shareState = s; shareAc = ac;
+    if (shareFeedbackEl) shareFeedbackEl.textContent = "";
+    var url = shareUrlFor(s, ac);
+    if (shareWhatsAppEl) shareWhatsAppEl.href = "https://wa.me/?text=" + encodeURIComponent(shareTextFor(s, ac, url));
+    if (shareNativeBtn) shareNativeBtn.hidden = !(typeof navigator !== "undefined" && navigator.share);
+  }
+  if (shareNativeBtn) shareNativeBtn.addEventListener("click", function () {
+    if (!shareState || !shareAc || !navigator.share) return;
+    var url = shareUrlFor(shareState, shareAc);
+    navigator.share({ title: "India Electoral Intelligence", text: shareTextFor(shareState, shareAc, url), url: url })
+      .catch(function () { /* user cancelled the share sheet */ });
+    track("constituency_shared", { state_code: shareState.code, state_name: shareState.name, constituency_name: shareAc.name, ac_no: shareAc.acNo, share_method: "native" });
+  });
+  if (shareWhatsAppEl) shareWhatsAppEl.addEventListener("click", function () {
+    if (!shareState || !shareAc) return;
+    track("constituency_shared", { state_code: shareState.code, state_name: shareState.name, constituency_name: shareAc.name, ac_no: shareAc.acNo, share_method: "whatsapp" });
+  });
+  if (shareCopyBtn) shareCopyBtn.addEventListener("click", function () {
+    if (!shareState || !shareAc) return;
+    var url = shareUrlFor(shareState, shareAc);
+    function done() { if (shareFeedbackEl) shareFeedbackEl.textContent = "Link copied"; }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = url; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) { window.prompt("Copy this link:", url); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, fallback);
+    } else { fallback(); }
+    track("constituency_shared", { state_code: shareState.code, state_name: shareState.name, constituency_name: shareAc.name, ac_no: shareAc.acNo, share_method: "copy" });
+  });
 
   /* Polling booths section — mirrors the main dashboard's Polling booths page.
      Telangana: the full named booth (part) list per AC (SIR 2026 final roll,
@@ -274,6 +405,17 @@
   function renderBooths(ac) {
     var s = current;
     boothAc = ac;
+    /* Point 9: prominent source line on the Polling booths panel — always
+       for the selected state/constituency, never another state's dataset. */
+    var boothSourceEl = document.getElementById("boothSource");
+    if (boothSourceEl) {
+      if (s.code === "S29" && B && B.meta) {
+        boothSourceEl.innerHTML = "Source: ECI \u2014 " + B.meta.dataset + " (" + s.name + "), published " + B.meta.publicationDate +
+          " \u2022 Last updated: Retrieved " + B.meta.retrievedDate + ". Election figures: " + stateSourceLine(s) + ".";
+      } else {
+        boothSourceEl.textContent = stateSourceLine(s) + ".";
+      }
+    }
     boothPanel.hidden = false;
     boothHeading.textContent = "Polling booths — AC " + ac.acNo + " · " + ac.name;
     if (s.code === "S29" && B && B.boothsByAc[ac.acNo]) {
@@ -502,7 +644,7 @@
       "≈ = the state's figures rest on rounded compiled totals (7 states/UTs are marked approximate in the source data). " +
       "West Bengal's final total includes 60,06,675 electors marked 'under adjudication' (excluding them the total is 6,44,52,609, a fall of 15.9%). " +
       "Dadra & Nagar Haveli and Daman & Diu carries the dataset's lowest-confidence flag: its final total was added up from the published rolls and no official document carrying that total was found, so its −29.6% is indicative only.";
-    document.getElementById("sirSource").innerHTML = "SIR sources for " + r.name + ": " + r.sources.map(function (src) {
+    document.getElementById("sirSource").innerHTML = "Source: ECI \u2014 SIR 2026 sources for " + r.name + ": " + r.sources.map(function (src) {
       return '<a href="' + src.url + '" rel="noopener">' + src.name + "</a> — " + src.scope;
     }).join("; ") + ". SIR data retrieved " + D.sirRetrievedDate + ".";
   }
@@ -544,6 +686,64 @@
     "; pre-SIR roll as on " + sir.preSirDate + ". Smallest district fall: " + gh.smallestFallDistrict.name +
     " (−" + gh.smallestFallDistrict.fallPercent + "%). Claims & objections between draft and final: " +
     fmt(sir.claims.additions) + " additions, " + fmt(sir.claims.deletions) + " deletions, " + fmt(sir.claims.corrections) + " corrections.";
+
+  /* Point 1: global search across all 4,122 constituencies. */
+  var globalSearchEl = document.getElementById("globalSearch");
+  var globalResultsEl = document.getElementById("globalResults");
+  function hideGlobalResults() { if (globalResultsEl) { globalResultsEl.hidden = true; globalResultsEl.innerHTML = ""; } }
+  function renderGlobalResults() {
+    if (!globalSearchEl || !globalResultsEl) return;
+    var q = globalSearchEl.value.trim();
+    if (q.length < 2) { hideGlobalResults(); return; }
+    var hits = globalSearch(q, 10);
+    globalResultsEl.hidden = false;
+    if (!hits.length) {
+      globalResultsEl.innerHTML = '<div class="global-no-match">No matches found</div>';
+      return;
+    }
+    globalResultsEl.innerHTML = hits.map(function (h) {
+      return '<button type="button" class="global-result" data-state="' + h.state.code + '" data-acno="' + h.ac.acNo + '">' +
+        '<span class="gr-name">' + h.ac.name + '</span>' +
+        '<span class="gr-meta">' + h.state.name + " \u2022 " + h.ac.district + (h.ac.winnerParty ? " \u2022 Winner: " + h.ac.winnerParty : "") + "</span></button>";
+    }).join("");
+  }
+  if (globalSearchEl) {
+    var globalSearchTimer = null;
+    globalSearchEl.addEventListener("input", function () {
+      renderGlobalResults();
+      if (globalSearchTimer) window.clearTimeout(globalSearchTimer);
+      var term = globalSearchEl.value.trim();
+      if (term.length < 2) return;
+      globalSearchTimer = window.setTimeout(function () {
+        track("global_search", { search_term: term, result_count: globalSearch(term, 10).length });
+      }, 800);
+    });
+    globalSearchEl.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape") { globalSearchEl.value = ""; hideGlobalResults(); }
+    });
+    globalSearchEl.addEventListener("focus", renderGlobalResults);
+  }
+  if (globalResultsEl) {
+    globalResultsEl.addEventListener("mousedown", function (ev) {
+      var btn = ev.target.closest ? ev.target.closest("button.global-result") : null;
+      if (!btn) return;
+      ev.preventDefault();
+      openConstituency(btn.getAttribute("data-state"), btn.getAttribute("data-acno"));
+      hideGlobalResults();
+    });
+  }
+  document.addEventListener("click", function (ev) {
+    if (!globalResultsEl || globalResultsEl.hidden) return;
+    if (ev.target === globalSearchEl || globalResultsEl.contains(ev.target)) return;
+    hideGlobalResults();
+  });
+
+  /* Point 2: on load, honour a shared deep link (?state=..&ac=..). */
+  function applyDeepLink() {
+    var link = parseDeepLink(window.location.search);
+    if (link) openConstituency(link.stateCode, link.acNo);
+  }
+  applyDeepLink();
 
   /* UTs without assemblies */
   document.getElementById("noAssemblyList").innerHTML = D.noAssembly.map(function (u) {
