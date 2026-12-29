@@ -8,15 +8,9 @@
   };
   var crore = function (n) { return (n / 1e7).toFixed(2) + " crore"; };
 
-  /* IEI_HELPERS_START — pure helpers for global search (point 1), share
-     deep links (point 2) and per-card source lines (point 9). They depend
-     only on D (ELECTION_DATA) so they can be unit-tested in Node. */
-  function stateSourceLine(s) {
-    if (!s) return "";
-    var line = "Source: ECI \u2014 " + s.name + " Legislative Assembly Election " + s.year + " Statistical Report";
-    if (D.meta && D.meta.retrievedDate) line += " \u2022 Last updated: Snapshot retrieved " + D.meta.retrievedDate;
-    return line;
-  }
+  /* IEI_HELPERS_START — pure helpers for global search (point 1) and
+     share deep links (point 2). They depend only on D (ELECTION_DATA)
+     so they can be unit-tested in Node. */
   function globalSearch(query, limit) {
     var q = (query || "").trim().toLowerCase();
     if (q.length < 2) return [];
@@ -196,7 +190,6 @@
       '<p class="source-note">Source: ECI statistical report, ' + s.name + " " + s.year +
       (s.pollDateRange ? " (poll: " + s.pollDateRange + ")" : "") +
       ' — <a href="' + s.indexUrl + '" rel="noopener">official report index</a>.' +
-      (D.meta && D.meta.retrievedDate ? " Last updated: Snapshot retrieved " + D.meta.retrievedDate + "." : "") +
       (s.coverageNote ? " " + s.coverageNote : "") +
       (s.pollingStationsNote ? " " + s.pollingStationsNote : "") + "</p>";
 
@@ -284,12 +277,6 @@
           ? "Unopposed"
           : fmt(ac.margin) + " (" + (ac.votesPolled ? (ac.margin / ac.votesPolled * 100).toFixed(2) : "0.00") + "%)",
         "Victory margin");
-    /* Point 9: prominent source line on the constituency detail card. */
-    var acDetailSource = document.getElementById("acDetailSource");
-    if (acDetailSource) {
-      acDetailSource.innerHTML = stateSourceLine(s) +
-        ' \u2014 <a href="' + s.indexUrl + '" rel="noopener">official report index</a>. Winner &amp; runner-up from the same report\u2019s Detailed Results.';
-    }
     /* Point 2: share button + deep link for this constituency. */
     setupShare(s, ac);
     /* Polling booths & votes polled by booth */
@@ -405,17 +392,6 @@
   function renderBooths(ac) {
     var s = current;
     boothAc = ac;
-    /* Point 9: prominent source line on the Polling booths panel — always
-       for the selected state/constituency, never another state's dataset. */
-    var boothSourceEl = document.getElementById("boothSource");
-    if (boothSourceEl) {
-      if (s.code === "S29" && B && B.meta) {
-        boothSourceEl.innerHTML = "Source: ECI \u2014 " + B.meta.dataset + " (" + s.name + "), published " + B.meta.publicationDate +
-          " \u2022 Last updated: Retrieved " + B.meta.retrievedDate + ". Election figures: " + stateSourceLine(s) + ".";
-      } else {
-        boothSourceEl.textContent = stateSourceLine(s) + ".";
-      }
-    }
     boothPanel.hidden = false;
     boothHeading.textContent = "Polling booths — AC " + ac.acNo + " · " + ac.name;
     if (s.code === "S29" && B && B.boothsByAc[ac.acNo]) {
@@ -644,7 +620,7 @@
       "≈ = the state's figures rest on rounded compiled totals (7 states/UTs are marked approximate in the source data). " +
       "West Bengal's final total includes 60,06,675 electors marked 'under adjudication' (excluding them the total is 6,44,52,609, a fall of 15.9%). " +
       "Dadra & Nagar Haveli and Daman & Diu carries the dataset's lowest-confidence flag: its final total was added up from the published rolls and no official document carrying that total was found, so its −29.6% is indicative only.";
-    document.getElementById("sirSource").innerHTML = "Source: ECI \u2014 SIR 2026 sources for " + r.name + ": " + r.sources.map(function (src) {
+    document.getElementById("sirSource").innerHTML = "SIR sources for " + r.name + ": " + r.sources.map(function (src) {
       return '<a href="' + src.url + '" rel="noopener">' + src.name + "</a> — " + src.scope;
     }).join("; ") + ". SIR data retrieved " + D.sirRetrievedDate + ".";
   }
