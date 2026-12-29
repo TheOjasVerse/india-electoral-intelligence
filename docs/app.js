@@ -68,6 +68,39 @@
     summaryEl.innerHTML = '<p class="panel-sub">Please select a state above to see its election summary and constituencies.</p>';
     acPanel.hidden = true;
     if (boothPanelEl) boothPanelEl.hidden = true;
+    renderSources(null);
+  }
+
+  /* State-aware Sources section: always matches the state selected in the
+     main filter. Before any selection it shows a prompt, not one state's
+     datasets. Telangana additionally lists its full SSR/SIR source set. */
+  function renderSources(s) {
+    var sourcesHeading = document.getElementById("sourcesHeading");
+    var sourceList = document.getElementById("sourceList");
+    if (!s) {
+      sourcesHeading.textContent = "Sources";
+      sourceList.innerHTML = '<li>Select a state above to see the official datasets used for that state.</li>';
+      return;
+    }
+    sourcesHeading.textContent = "Sources — " + s.name + " datasets";
+    var items = [];
+    items.push('<li><a href="' + s.indexUrl + '" rel="noopener">ECI — ' + s.name + " Legislative Assembly Election " + s.year +
+      ' Statistical Report (index)</a> — Election Commission of India. All ' + fmt(s.acCount) +
+      ' constituencies: electors, votes polled, poll %, NOTA, polling stations, and winner &amp; runner-up from the report\u2019s Detailed Results.</li>');
+    if (s.code === "S29" && typeof sir !== "undefined" && sir.sources) {
+      sir.sources.forEach(function (src) {
+        items.push('<li><a href="' + src.url + '" rel="noopener">' + src.name + "</a> — " + src.publisher + ", " + src.publicationDate + ". " + src.scope + "</li>");
+      });
+    }
+    var sirRec = D.sirByState[s.code];
+    if (sirRec && sirRec.sources) {
+      sirRec.sources.forEach(function (src) {
+        items.push('<li>SIR 2026: <a href="' + src.url + '" rel="noopener">' + src.name + "</a> — " + src.scope + "</li>");
+      });
+    }
+    items.push('<li><a href="https://voters.eci.gov.in/download-eroll?stateCode=' + s.code + '" rel="noopener">ECI Voters\u2019 Service Portal — ' +
+      s.name + ' roll download</a> — official selector for booth (part) rolls for this state.</li>');
+    sourceList.innerHTML = items.join("");
   }
 
   function renderState() {
@@ -108,6 +141,7 @@
     acDetailContent.hidden = true;
     if (boothPanelEl) boothPanelEl.hidden = true;
     renderAcs("");
+    renderSources(s);
     track("state_selected", { state_code: s.code, state_name: s.name, election_year: s.year });
   }
 
@@ -516,8 +550,4 @@
     return "<li>" + u.name + "</li>";
   }).join("");
 
-  /* Telangana source list */
-  document.getElementById("sourceList").innerHTML = sir.sources.map(function (src) {
-    return '<li><a href="' + src.url + '" rel="noopener">' + src.name + "</a> — " + src.publisher + ", " + src.publicationDate + ". " + src.scope + "</li>";
-  }).join("");
 })();
